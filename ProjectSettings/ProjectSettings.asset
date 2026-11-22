@@ -926,11 +926,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: 19a67da9-54d0-4d2a-8074-be3fa785b08b
+  cloudProjectId: afb41fca-6a36-4031-97e5-90444d28868a
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: 2026 - TADD4 - Fuera del bucle
-  organizationId: unity_5de6ef73a1261c0b221b
+  projectName: Fuera Del Bucle
+  organizationId: maitevicky
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
