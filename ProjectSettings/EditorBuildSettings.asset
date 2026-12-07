@@ -9,6 +9,12 @@ EditorBuildSettings:
     path: Assets/Scenes/MenuPrincipal.unity
     guid: 5de765ffb0bd7504c84383ddb7d3cc68
   - enabled: 1
+    path: Assets/Scenes/MapaNivelesGlitch.unity
+    guid: df01834e1bfb90e4ca4c2b5292f400c5
+  - enabled: 1
+    path: Assets/Scenes/EsperaGlitch.unity
+    guid: 3a5440d4ca4568d42a275e281b22c9a7
+  - enabled: 1
     path: Assets/Scenes/Creditos.unity
     guid: 6c26d2677143b6148bb3df3b094a11ec
   - enabled: 1

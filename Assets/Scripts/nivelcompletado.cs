@@ -16,6 +16,7 @@ public class NivelSelector : MonoBehaviour
 
     // Usamos static para que el cheat aplique a todos los botones a la vez
     private static bool cheatDesbloqueoActivo = false;
+    public static bool CheatDesbloqueoActivo => cheatDesbloqueoActivo;
 
     void OnEnable()
     {
@@ -27,6 +28,19 @@ public class NivelSelector : MonoBehaviour
         // Al presionar L, activamos el cheat y actualizamos el estado
         if (Input.GetKeyDown(KeyCode.L))
         {
+            cheatDesbloqueoActivo = true;
+            ActualizarEstado();
+        }
+
+        // Al presionar P, avanzamos progreso de prueba y actualizamos el estado
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            int actual = PlayerPrefs.GetInt("NivelDesbloqueado", 1);
+            if (actual < 10)
+            {
+                PlayerPrefs.SetInt("NivelDesbloqueado", actual + 1);
+                PlayerPrefs.Save();
+            }
             cheatDesbloqueoActivo = true;
             ActualizarEstado();
         }
