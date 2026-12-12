@@ -27,11 +27,20 @@ EditorBuildSettings:
     path: Assets/Scenes/Nivel1.unity
     guid: 5a757302f62a17047b47bbf351ba1ca3
   - enabled: 1
+    path: Assets/Scenes/Glitch1.unity
+    guid: 90f89ece7e55fee408113510ea4505f0
+  - enabled: 1
     path: Assets/Scenes/Nivel2.unity
     guid: 4c2375c2c44f2d14dac2a29581a5dd88
   - enabled: 1
+    path: Assets/Scenes/Glitch2.unity
+    guid: 18d94c050d776944b8170835303b9c30
+  - enabled: 1
     path: Assets/Scenes/Nivel3.unity
     guid: d65d4cb397672fa46bba4fb872d38ff2
+  - enabled: 1
+    path: Assets/Scenes/Glitch3.unity
+    guid: fd4182816b24c964eb1cfbb67d8a47b6
   - enabled: 1
     path: Assets/Scenes/Nivel4.unity
     guid: 518c83f8a840fa74b97bf36ab6dd4354
