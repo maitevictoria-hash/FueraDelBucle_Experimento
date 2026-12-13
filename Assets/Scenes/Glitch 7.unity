@@ -4410,6 +4410,60 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 237f42c934c41174bbf98f74618653c5, type: 3}
+--- !u!1 &687652913
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 687652915}
+  - component: {fileID: 687652914}
+  m_Layer: 0
+  m_Name: Modo 3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &687652914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 687652913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fa499949e21344438ec9f3abba7de1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  nivelActual: 7
+  usarEscalaPorNivel: 1
+  objetivoJugador: {fileID: 927634760}
+  intervaloEntrePulsos: 4.5
+  duracionPulso: 0.7
+  factorVelocidadHorizontal: 0.35
+  corteSecoAlIniciar: 0
+  spriteJugador: {fileID: 0}
+  colorEnPulso: {r: 1, g: 0.75, b: 0.15, a: 1}
+  indicadorVisualGlitch: {fileID: 0}
+--- !u!4 &687652915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 687652913}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 47.89394, y: -5.73149, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &692445516
 GameObject:
   m_ObjectHideFlags: 0
@@ -16517,3 +16571,4 @@ SceneRoots:
   - {fileID: 178205103}
   - {fileID: 107864106}
   - {fileID: 549743107}
+  - {fileID: 687652915}
