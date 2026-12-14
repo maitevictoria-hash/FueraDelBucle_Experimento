@@ -2062,7 +2062,7 @@ MonoBehaviour:
   cooldownDash: 1.3
   velocidadCaidaDespuesDash: 2.5
   sonidoDash: {fileID: 8300000, guid: 02414fe327934464aae36fbf6bedf075, type: 3}
-  teclaPhase: 112
+  teclaPhase: 0
   cooldownPhase: 3
   duracionPhase: 2
   capaParedesAtravesables:
@@ -2824,6 +2824,64 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7937749884018153853, guid: 962fbccc2715b4dd181132a667eda2f0, type: 3}
   m_PrefabInstance: {fileID: 4676367239014765493}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &575020819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 575020821}
+  - component: {fileID: 575020820}
+  m_Layer: 0
+  m_Name: Modo 1 Sonido
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &575020820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575020819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ea9a9d92e436e468ee043ed354ba04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  nivel: 1
+  usarEscalaPorNivel: 1
+  intervaloEntrePulsos: 2.8
+  duracionPulso: 1.4
+  contenedorFondo: {fileID: 1416943179}
+  tinteGlitchFondo: {r: 0.82, g: 0.72, b: 1, a: 1}
+  camaraObjetivo: {fileID: 2145413350}
+  inclinarCamaraSuave: 1
+  anguloMaximoMareo: 0.45
+  velocidadMareo: 3.5
+  zoomSutilCamara: 1
+  variacionZoomPorcentaje: 0.02
+  sfxSource: {fileID: 0}
+  clipPulsoGlitch: {fileID: 0}
+--- !u!4 &575020821
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575020819}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 80.67, y: 1.57, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &588318743
 GameObject:
   m_ObjectHideFlags: 0
@@ -4696,7 +4754,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edd929e1c3f952d43b0eb238189d28dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  cancionDelNivel: {fileID: 8300000, guid: d5a2b3c53fcb6e249a4bf707f96561ed, type: 3}
+  cancionDelNivel: {fileID: 8300000, guid: 5e03c678eea1066408d73a9561768928, type: 3}
 --- !u!4 &937444703
 Transform:
   m_ObjectHideFlags: 0
@@ -7997,15 +8055,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 117a9c55bbf30cb4294a8d909ff71b31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  nivelActual: 1
-  usarEscalaPorNivel: 0
+  dificultad: 1
+  usarEscalaPorDificultad: 1
   objetivoJugador: {fileID: 295255241}
-  intervaloEntrePulsos: 5
-  duracionPulso: 0.9
+  intervaloEntrePulsos: 2.8
+  segundosEnCadaDireccion: 1.5
+  cambiosDireccionPorCiclo: 2
   invertirDireccionHorizontal: 1
-  empujeInicial: {x: -2.5, y: 2.5}
+  avanzarSuaveEnDireccion: 1
+  velocidadSuaveX: 1.4
+  variarTamanoSostenido: 1
+  segundosEnCadaTamano: 2.8
+  factorChico: 0.85
+  factorMediano: 1
+  factorGrande: 1.1
   spriteJugador: {fileID: 0}
-  colorEnPulso: {r: 1, g: 0.45, b: 0.85, a: 1}
+  colorPulsoA: {r: 1, g: 0.15, b: 0.85, a: 1}
+  colorPulsoB: {r: 0.1, g: 1, b: 1, a: 1}
+  velocidadStrobe: 28
   indicadorVisualGlitch: {fileID: 0}
 --- !u!4 &2092456858
 Transform:
@@ -9462,3 +9529,4 @@ SceneRoots:
   - {fileID: 1087527385}
   - {fileID: 1512638494}
   - {fileID: 2092456858}
+  - {fileID: 575020821}

@@ -6286,6 +6286,64 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1174266815}
   m_CullTransparentMesh: 1
+--- !u!1 &1193996448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1193996450}
+  - component: {fileID: 1193996449}
+  m_Layer: 0
+  m_Name: Modo 1 Sonido
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1193996449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1193996448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ea9a9d92e436e468ee043ed354ba04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  nivel: 2
+  usarEscalaPorNivel: 1
+  intervaloEntrePulsos: 2.2
+  duracionPulso: 1.6
+  contenedorFondo: {fileID: 973766859}
+  tinteGlitchFondo: {r: 0.3529412, g: 0.23137257, b: 0.38823533, a: 1}
+  camaraObjetivo: {fileID: 397489928}
+  inclinarCamaraSuave: 1
+  anguloMaximoMareo: 0.85
+  velocidadMareo: 5
+  zoomSutilCamara: 1
+  variacionZoomPorcentaje: 0.035
+  sfxSource: {fileID: 0}
+  clipPulsoGlitch: {fileID: 0}
+--- !u!4 &1193996450
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1193996448}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 80.67, y: 1.57, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1196644000
 GameObject:
   m_ObjectHideFlags: 0
@@ -6464,15 +6522,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 117a9c55bbf30cb4294a8d909ff71b31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  nivelActual: 2
-  usarEscalaPorNivel: 1
+  dificultad: 2
+  usarEscalaPorDificultad: 1
   objetivoJugador: {fileID: 175978352}
-  intervaloEntrePulsos: 4
-  duracionPulso: 1.35
+  intervaloEntrePulsos: 2.2
+  segundosEnCadaDireccion: 1.7
+  cambiosDireccionPorCiclo: 3
   invertirDireccionHorizontal: 1
-  empujeInicial: {x: -3.5, y: 3.4}
+  avanzarSuaveEnDireccion: 1
+  velocidadSuaveX: 1.75
+  variarTamanoSostenido: 1
+  segundosEnCadaTamano: 2.2
+  factorChico: 0.82
+  factorMediano: 0.98
+  factorGrande: 1.12
   spriteJugador: {fileID: 0}
-  colorEnPulso: {r: 1, g: 0.45, b: 0.85, a: 1}
+  colorPulsoA: {r: 1, g: 0.15, b: 0.85, a: 1}
+  colorPulsoB: {r: 0.1, g: 1, b: 1, a: 1}
+  velocidadStrobe: 36
   indicadorVisualGlitch: {fileID: 0}
 --- !u!4 &1209058545
 Transform:
@@ -7495,7 +7562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edd929e1c3f952d43b0eb238189d28dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  cancionDelNivel: {fileID: 8300000, guid: 37b61ebc99591f242b06de9c73feab93, type: 3}
+  cancionDelNivel: {fileID: 8300000, guid: b30ac6f006127b7468d57b025cb93617, type: 3}
 --- !u!4 &1476073953
 Transform:
   m_ObjectHideFlags: 0
@@ -10218,3 +10285,4 @@ SceneRoots:
   - {fileID: 733472527}
   - {fileID: 71050004}
   - {fileID: 1209058545}
+  - {fileID: 1193996450}
