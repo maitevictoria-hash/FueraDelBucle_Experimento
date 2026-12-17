@@ -12,7 +12,7 @@ public class GlitchPhase : MonoBehaviour
 
     [Header("Dificultad (Nivel 1 arranca intenso -> Nivel 3 máximo)")]
     [SerializeField] private DificultadGlitchBloque1 dificultad = DificultadGlitchBloque1.Facil_Nivel1;
-    [Tooltip("Escala desde un Nivel 1 intenso hasta un Nivel 3 al máximo sin tocar posición.")]
+    [Tooltip("Escala desde un Nivel 1 intenso hasta un Nivel 3 al máximo sin tocar posición ni gravedad.")]
     [SerializeField] private bool usarEscalaPorDificultad = true;
 
     [Header("Jugador")]
@@ -22,25 +22,25 @@ public class GlitchPhase : MonoBehaviour
     [Tooltip("Segundos entre cada activación de pulso de dirección.")]
     [SerializeField] private float intervaloEntrePulsos = 2.8f;
     [Tooltip("Cuánto tiempo se mantiene activa la dirección en cada cambio (en segundos).")]
-    [SerializeField][Min(0.4f)] private float segundosEnCadaDireccion = 1.6f;
+    [SerializeField][Min(0.4f)] private float segundosEnCadaDireccion = 1.5f;
     [Tooltip("Cuántas veces cambia de dirección dentro del ciclo activo.")]
     [SerializeField] private int cambiosDireccionPorCiclo = 2;
     [SerializeField] private bool invertirDireccionHorizontal = true;
-    [Tooltip("Aplica un avance suave en X hacia la dirección actual sin tocar la velocidad vertical (Y).")]
+    [Tooltip("Aplica un deslizamiento suave en X hacia la dirección actual sin tocar la velocidad vertical (Y).")]
     [SerializeField] private bool avanzarSuaveEnDireccion = true;
     [Tooltip("Velocidad horizontal suave para no pasarse de plataformas chicas.")]
-    [SerializeField][Range(0f, 3.5f)] private float velocidadSuaveX = 1.5f;
+    [SerializeField][Range(0f, 3.0f)] private float velocidadSuaveX = 1.15f;
 
     [Header("Tamaños sostenidos (se quedan unos segundos)")]
     [SerializeField] private bool variarTamanoSostenido = true;
     [Tooltip("Cuánto tiempo se queda en cada tamaño antes de pasar al siguiente (en segundos).")]
     [SerializeField][Min(0.5f)] private float segundosEnCadaTamano = 2.6f;
-    [Tooltip("Tamaño chico contenido (ej: 0.84 = 16% más chico).")]
-    [SerializeField][Range(0.75f, 0.98f)] private float factorChico = 0.84f;
+    [Tooltip("Tamaño chico contenido (ej: 0.85 = 15% más chico).")]
+    [SerializeField][Range(0.75f, 0.98f)] private float factorChico = 0.85f;
     [Tooltip("Tamaño mediano / intermedio.")]
     [SerializeField][Range(0.92f, 1.05f)] private float factorMediano = 1.0f;
-    [Tooltip("Tamaño grande contenido para plataformero (ej: 1.11 = 11% más grande).")]
-    [SerializeField][Range(1.02f, 1.15f)] private float factorGrande = 1.11f;
+    [Tooltip("Tamaño grande contenido para plataformero (ej: 1.09 = 9% más grande).")]
+    [SerializeField][Range(1.02f, 1.15f)] private float factorGrande = 1.09f;
 
     [Header("Sensación visual Glitch (sin tocar posición)")]
     [SerializeField] private SpriteRenderer spriteJugador;
@@ -81,42 +81,39 @@ public class GlitchPhase : MonoBehaviour
         switch (dificultad)
         {
             case DificultadGlitchBloque1.Facil_Nivel1:
-                // Nivel 1: ya arranca con buena presencia de Modo Glitch
                 intervaloEntrePulsos = 2.8f;
-                segundosEnCadaDireccion = 1.5f;
+                segundosEnCadaDireccion = 1.4f;
                 cambiosDireccionPorCiclo = 2;
-                velocidadSuaveX = 1.4f;
+                velocidadSuaveX = 1.10f;
                 velocidadStrobe = 28f;
-                segundosEnCadaTamano = 2.8f;
+                segundosEnCadaTamano = 2.7f;
                 factorChico = 0.85f;
                 factorMediano = 1.0f;
-                factorGrande = 1.10f;
+                factorGrande = 1.08f;
                 break;
 
             case DificultadGlitchBloque1.Medio_Nivel2:
-                // Nivel 2: sube frecuencia, alternancias y ritmo de tamaños
                 intervaloEntrePulsos = 2.2f;
-                segundosEnCadaDireccion = 1.7f;
+                segundosEnCadaDireccion = 1.55f;
                 cambiosDireccionPorCiclo = 3;
-                velocidadSuaveX = 1.75f;
+                velocidadSuaveX = 1.40f;
                 velocidadStrobe = 36f;
                 segundosEnCadaTamano = 2.2f;
                 factorChico = 0.82f;
-                factorMediano = 0.98f;
-                factorGrande = 1.12f;
+                factorMediano = 0.99f;
+                factorGrande = 1.10f;
                 break;
 
             case DificultadGlitchBloque1.Avanzado_Nivel3:
-                // Nivel 3: máximo caos controlado sin romper plataformas ni posición
                 intervaloEntrePulsos = 1.7f;
-                segundosEnCadaDireccion = 1.9f;
+                segundosEnCadaDireccion = 1.7f;
                 cambiosDireccionPorCiclo = 4;
-                velocidadSuaveX = 2.1f;
+                velocidadSuaveX = 1.70f;
                 velocidadStrobe = 45f;
                 segundosEnCadaTamano = 1.7f;
                 factorChico = 0.79f;
-                factorMediano = 1.02f;
-                factorGrande = 1.14f;
+                factorMediano = 1.01f;
+                factorGrande = 1.12f;
                 break;
         }
     }

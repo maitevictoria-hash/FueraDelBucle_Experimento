@@ -15252,16 +15252,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fa499949e21344438ec9f3abba7de1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  nivelActual: 9
+  dificultad: 9
   usarEscalaPorNivel: 1
-  objetivoJugador: {fileID: 830972480}
-  intervaloEntrePulsos: 2.2
-  duracionPulso: 1.2
-  factorVelocidadHorizontal: 0
-  corteSecoAlIniciar: 1
-  spriteJugador: {fileID: 0}
-  colorEnPulso: {r: 1, g: 0.75, b: 0.15, a: 1}
-  indicadorVisualGlitch: {fileID: 0}
+  intervaloEntrePulsos: 1.9
+  duracionPulso: 2.1
+  alternarLentoYRapido: 1
+  pulsoInicial: 0
+  escalaCamaraLenta: 0.52
+  escalaAceleron: 1.42
 --- !u!4 &1730047855
 Transform:
   m_ObjectHideFlags: 0

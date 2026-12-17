@@ -6549,17 +6549,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 583c63341aa34b34dbaff1eae561ad4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  nivelActual: 4
+  dificultad: 4
   usarEscalaPorNivel: 1
-  objetivoJugador: {fileID: 41884359}
-  intervaloEntrePulsos: 4.8
-  duracionPulso: 1
-  multiplicadorGravedadEnPulso: 0.72
-  impulsoVerticalExtra: 1.2
-  alternarGravedadEnPulso: 0
-  spriteJugador: {fileID: 0}
-  colorEnPulso: {r: 0.35, g: 0.9, b: 1, a: 1}
-  indicadorVisualGlitch: {fileID: 0}
+  rb2d: {fileID: 41884363}
+  spriteJugador: {fileID: 41884365}
+  intervaloEntrePulsos: 3.2
+  duracionPulso: 1.6
+  alternarLivianoYPesada: 1
+  pulsoInicial: 0
+  multiplicadorGravedadLiviana: 0.52
+  multiplicadorGravedadPesada: 1.65
+  impulsoVerticalLiviano: 2.6
+  empujonVerticalPesado: 1.8
+  indicadorPulsoActivo: {fileID: 0}
+  tenirSpriteEnPulso: 1
+  colorPulsoLiviano: {r: 0.35, g: 0.95, b: 1, a: 1}
+  colorPulsoPesado: {r: 1, g: 0.45, b: 0.85, a: 1}
 --- !u!4 &740333021
 Transform:
   m_ObjectHideFlags: 0

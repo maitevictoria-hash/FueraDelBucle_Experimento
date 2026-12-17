@@ -4,64 +4,75 @@ using UnityEngine;
 public class GlitchFreno : MonoBehaviour
 {
 
-    public enum NivelGlitchBloque3
+    public enum DificultadGlitchBloque3
     {
-        Nivel7_Suave = 7,
+        Nivel7_Base = 7,
         Nivel8_Medio = 8,
         Nivel9_Intenso = 9
     }
 
-    [Header("Progresión en Niveles 7 a 9")]
-    [SerializeField] private NivelGlitchBloque3 nivelActual = NivelGlitchBloque3.Nivel7_Suave;
-    [Tooltip("Si está tildado, escala automáticamente la frecuencia y fuerza del freno del 7 al 9.")]
+    public enum TipoPulsoTiempo
+    {
+        CamaraLenta,
+        Aceleron
+    }
+
+    [Header("Escala del Modo 3 (Niveles 7 a 9)")]
+    [SerializeField] private DificultadGlitchBloque3 dificultad = DificultadGlitchBloque3.Nivel7_Base;
     [SerializeField] private bool usarEscalaPorNivel = true;
 
-    [Header("Jugador")]
-    [SerializeField] private Transform objetivoJugador;
+    [Header("Ritmo del Pulso (en tiempo real)")]
+    [SerializeField] private float intervaloEntrePulsos = 3.2f;
+    [SerializeField] private float duracionPulso = 1.7f;
+    [SerializeField] private bool alternarLentoYRapido = true;
+    [SerializeField] private TipoPulsoTiempo pulsoInicial = TipoPulsoTiempo.CamaraLenta;
 
-    [Header("Ciclo de pulsos (frenos de movimiento)")]
-    [SerializeField] private float intervaloEntrePulsos = 4.2f;
-    [SerializeField] private float duracionPulso = 0.85f;
-    [Tooltip("Factor multiplicador sobre linearVelocity.x durante el freno (0 = frenado total, 0.25 = freno fuerte).")]
-    [SerializeField][Range(0f, 1f)] private float factorVelocidadHorizontal = 0.25f;
-    [Tooltip("Si está tildado, corta la velocidad de golpe al iniciar cada pulso además de frenar mientras dura.")]
-    [SerializeField] private bool corteSecoAlIniciar = true;
+    [Header("Alteración del Tiempo (Time.timeScale)")]
+    [Tooltip("Escala de tiempo durante Cámara Lenta (ej: 0.70 = 30% más lento).")]
+    [SerializeField][Range(0.4f, 0.95f)] private float escalaCamaraLenta = 0.70f;
+    [Tooltip("Escala de tiempo durante Acelerón (ej: 1.22 = 22% más rápido).")]
+    [SerializeField][Range(1.05f, 1.65f)] private float escalaAceleron = 1.22f;
 
-    [Header("Aviso visual opcional (sin mover posición)")]
-    [SerializeField] private SpriteRenderer spriteJugador;
-    [SerializeField] private Color colorEnPulso = new Color(1f, 0.75f, 0.15f, 1f);
-    [SerializeField] private GameObject indicadorVisualGlitch;
-
-    private Rigidbody2D rb2d;
-    private Color colorOriginal;
-    private Coroutine cicloRoutine;
+    private float fixedDeltaOriginal;
+    private TipoPulsoTiempo pulsoActual;
     private bool enPulso;
+    private Coroutine cicloRoutine;
 
     private void OnValidate()
     {
+        if (intervaloEntrePulsos < 0.6f)
+        {
+            intervaloEntrePulsos = 0.6f;
+        }
+
+        if (duracionPulso < 0.5f)
+        {
+            duracionPulso = 0.5f;
+        }
+
         if (!usarEscalaPorNivel) return;
 
-        switch (nivelActual)
+        switch (dificultad)
         {
-            case NivelGlitchBloque3.Nivel7_Suave:
-                intervaloEntrePulsos = 4.5f;
-                duracionPulso = 0.7f;
-                factorVelocidadHorizontal = 0.35f;
-                corteSecoAlIniciar = false;
-                break;
-
-            case NivelGlitchBloque3.Nivel8_Medio:
+            case DificultadGlitchBloque3.Nivel7_Base:
                 intervaloEntrePulsos = 3.2f;
-                duracionPulso = 0.95f;
-                factorVelocidadHorizontal = 0.12f;
-                corteSecoAlIniciar = true;
+                duracionPulso = 1.7f;
+                escalaCamaraLenta = 0.70f;
+                escalaAceleron = 1.22f;
                 break;
 
-            case NivelGlitchBloque3.Nivel9_Intenso:
-                intervaloEntrePulsos = 2.2f;
-                duracionPulso = 1.2f;
-                factorVelocidadHorizontal = 0f;
-                corteSecoAlIniciar = true;
+            case DificultadGlitchBloque3.Nivel8_Medio:
+                intervaloEntrePulsos = 2.5f;
+                duracionPulso = 1.9f;
+                escalaCamaraLenta = 0.60f;
+                escalaAceleron = 1.32f;
+                break;
+
+            case DificultadGlitchBloque3.Nivel9_Intenso:
+                intervaloEntrePulsos = 1.9f;
+                duracionPulso = 2.1f;
+                escalaCamaraLenta = 0.52f;
+                escalaAceleron = 1.42f;
                 break;
         }
     }
@@ -73,30 +84,11 @@ public class GlitchFreno : MonoBehaviour
             OnValidate();
         }
 
-        if (objetivoJugador != null)
-        {
-            rb2d = objetivoJugador.GetComponent<Rigidbody2D>();
+        fixedDeltaOriginal = Time.fixedDeltaTime;
+        pulsoActual = pulsoInicial;
+        enPulso = false;
 
-            if (spriteJugador == null)
-            {
-                spriteJugador = objetivoJugador.GetComponentInChildren<SpriteRenderer>();
-            }
-        }
-
-        if (spriteJugador != null)
-        {
-            colorOriginal = spriteJugador.color;
-        }
-
-        if (indicadorVisualGlitch != null)
-        {
-            indicadorVisualGlitch.SetActive(false);
-        }
-
-        if (objetivoJugador != null && rb2d != null)
-        {
-            cicloRoutine = StartCoroutine(CicloDeFrenos());
-        }
+        cicloRoutine = StartCoroutine(CicloPulsosTiempo());
     }
 
     private void OnDisable()
@@ -107,52 +99,67 @@ public class GlitchFreno : MonoBehaviour
             cicloRoutine = null;
         }
 
-        RestaurarEstadoNormal();
+        enPulso = false;
+        RestaurarTiempo();
     }
 
-    private IEnumerator CicloDeFrenos()
+    private IEnumerator CicloPulsosTiempo()
     {
         while (true)
         {
-            yield return new WaitForSeconds(intervaloEntrePulsos);
+            yield return new WaitForSecondsRealtime(intervaloEntrePulsos);
 
             enPulso = true;
-            ActivarAvisoVisual(true);
+            AplicarEscalaTiempoPulso();
 
-            if (corteSecoAlIniciar && rb2d != null)
-            {
-                rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x * factorVelocidadHorizontal, rb2d.linearVelocity.y);
-            }
+            yield return new WaitForSecondsRealtime(duracionPulso);
 
-            yield return new WaitForSeconds(duracionPulso);
-
-            RestaurarEstadoNormal();
             enPulso = false;
+            RestaurarTiempo();
+
+            if (alternarLentoYRapido)
+            {
+                pulsoActual = (pulsoActual == TipoPulsoTiempo.CamaraLenta)
+                    ? TipoPulsoTiempo.Aceleron
+                    : TipoPulsoTiempo.CamaraLenta;
+            }
         }
     }
 
-    private void FixedUpdate()
+    private void LateUpdate()
     {
-        if (!enPulso || rb2d == null) return;
+        if (!enPulso) return;
 
-        rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x * factorVelocidadHorizontal, rb2d.linearVelocity.y);
-    }
-
-    private void ActivarAvisoVisual(bool activo)
-    {
-        if (spriteJugador != null)
+        if (Time.timeScale > 0f)
         {
-            spriteJugador.color = activo ? colorEnPulso : colorOriginal;
-        }
-
-        if (indicadorVisualGlitch != null)
-        {
-            indicadorVisualGlitch.SetActive(activo);
+            AplicarEscalaTiempoPulso();
         }
     }
 
-    private void RestaurarEstadoNormal()
+    private void AplicarEscalaTiempoPulso()
     {
-        ActivarAvisoVisual(false);
+        float escalaObjetivo = (pulsoActual == TipoPulsoTiempo.CamaraLenta)
+            ? escalaCamaraLenta
+            : escalaAceleron;
+
+        Time.timeScale = escalaObjetivo;
+        Time.fixedDeltaTime = fixedDeltaOriginal * escalaObjetivo;
+    }
+
+    private void RestaurarTiempo()
+    {
+        if (Time.timeScale > 0f)
+        {
+            Time.timeScale = 1f;
+        }
+        if (fixedDeltaOriginal > 0f)
+        {
+            Time.fixedDeltaTime = fixedDeltaOriginal;
+        }
+    }
+
+    public bool EstaEnPulso()
+    {
+        return enPulso;
     }
 }

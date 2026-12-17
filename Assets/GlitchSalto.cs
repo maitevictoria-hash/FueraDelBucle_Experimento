@@ -1,71 +1,101 @@
 using UnityEngine;
 using System.Collections;
+
 public class GlitchSalto : MonoBehaviour
 {
-    public enum NivelGlitchBloque2
+    public enum DificultadGlitchBloque2
     {
-        Nivel4_Suave = 4,
-        Nivel5_Medio = 5,
+        Nivel4_Base = 4,
+        Nivel5_Saltos = 5,
         Nivel6_Intenso = 6
     }
 
-    [Header("Progresión en Niveles 4 a 6")]
-    [SerializeField] private NivelGlitchBloque2 nivelActual = NivelGlitchBloque2.Nivel4_Suave;
-    [Tooltip("Si está tildado, escala automáticamente la alteración de salto/gravedad del 4 al 6.")]
+    public enum TipoPulsoSalto
+    {
+        SaltoLiviano,
+        CaidaPesada
+    }
+
+    [Header("Escala del Modo 2 (Niveles 4 a 6)")]
+    [SerializeField] private DificultadGlitchBloque2 dificultad = DificultadGlitchBloque2.Nivel5_Saltos;
     [SerializeField] private bool usarEscalaPorNivel = true;
 
-    [Header("Jugador")]
-    [SerializeField] private Transform objetivoJugador;
-
-    [Header("Ciclo de pulsos (alteración de salto)")]
-    [SerializeField] private float intervaloEntrePulsos = 4.5f;
-    [SerializeField] private float duracionPulso = 1.2f;
-    [Tooltip("Multiplicador aplicado a gravityScale durante el pulso (< 1 flota más, > 1 cae más pesado).")]
-    [SerializeField] private float multiplicadorGravedadEnPulso = 0.65f;
-    [Tooltip("Si es mayor a 0, aplica un impulso vertical extra al iniciar el pulso.")]
-    [SerializeField] private float impulsoVerticalExtra = 1.5f;
-    [Tooltip("Si está tildado, alterna entre gravedad liviana y pesada dentro del mismo pulso.")]
-    [SerializeField] private bool alternarGravedadEnPulso = false;
-
-    [Header("Aviso visual opcional (sin mover posición)")]
+    [Header("Jugador y Física")]
+    [SerializeField] private Rigidbody2D rb2d;
     [SerializeField] private SpriteRenderer spriteJugador;
-    [SerializeField] private Color colorEnPulso = new Color(0.35f, 0.9f, 1f, 1f);
-    [SerializeField] private GameObject indicadorVisualGlitch;
 
-    private Rigidbody2D rb2d;
+    [Header("Ritmo del Pulso")]
+    [SerializeField] private float intervaloEntrePulsos = 2.6f;
+    [SerializeField] private float duracionPulso = 1.8f;
+    [SerializeField] private bool alternarLivianoYPesada = true;
+    [SerializeField] private TipoPulsoSalto pulsoInicial = TipoPulsoSalto.SaltoLiviano;
+
+    [Header("Peso en los Saltos (Gravedad e Impulso)")]
+    [Tooltip("Multiplicador de gravityScale cuando el salto se siente liviano/flotante.")]
+    [SerializeField][Range(0.2f, 1.0f)] private float multiplicadorGravedadLiviana = 0.42f;
+    [Tooltip("Multiplicador de gravityScale cuando la caída/salto se siente pesado.")]
+    [SerializeField][Range(1.0f, 2.8f)] private float multiplicadorGravedadPesada = 1.95f;
+    [Tooltip("Impulso vertical suave al arrancar un pulso de Salto Liviano (0 = sin impulso).")]
+    [SerializeField][Range(0f, 6.5f)] private float impulsoVerticalLiviano = 3.2f;
+    [Tooltip("Empujón suave hacia abajo al arrancar un pulso de Caída Pesada (0 = sin empujón).")]
+    [SerializeField][Range(0f, 6.5f)] private float empujonVerticalPesado = 2.4f;
+
+    [Header("Aviso Visual del Pulso (sin tocar posición)")]
+    [Tooltip("Objeto opcional (ícono, aura o cartel) que se enciende mientras el pulso está activo.")]
+    [SerializeField] private GameObject indicadorPulsoActivo;
+    [SerializeField] private bool tenirSpriteEnPulso = true;
+    [SerializeField] private Color colorPulsoLiviano = new Color(0.35f, 0.95f, 1f, 1f);
+    [SerializeField] private Color colorPulsoPesado = new Color(1f, 0.45f, 0.85f, 1f);
+
     private float gravedadOriginal;
+    private bool gravedadGuardada;
     private Color colorOriginal;
-    private Coroutine cicloRoutine;
+    private bool colorGuardado;
+    private TipoPulsoSalto pulsoActual;
     private bool enPulso;
+    private Coroutine cicloRoutine;
 
     private void OnValidate()
     {
+        if (intervaloEntrePulsos < 0.5f)
+        {
+            intervaloEntrePulsos = 0.5f;
+        }
+
+        if (duracionPulso < 0.4f)
+        {
+            duracionPulso = 0.4f;
+        }
+
         if (!usarEscalaPorNivel) return;
 
-        switch (nivelActual)
+        switch (dificultad)
         {
-            case NivelGlitchBloque2.Nivel4_Suave:
-                intervaloEntrePulsos = 4.8f;
-                duracionPulso = 1.0f;
-                multiplicadorGravedadEnPulso = 0.72f;
-                impulsoVerticalExtra = 1.2f;
-                alternarGravedadEnPulso = false;
-                break;
-
-            case NivelGlitchBloque2.Nivel5_Medio:
-                intervaloEntrePulsos = 3.6f;
-                duracionPulso = 1.3f;
-                multiplicadorGravedadEnPulso = 0.55f;
-                impulsoVerticalExtra = 2.0f;
-                alternarGravedadEnPulso = true;
-                break;
-
-            case NivelGlitchBloque2.Nivel6_Intenso:
-                intervaloEntrePulsos = 2.6f;
+            case DificultadGlitchBloque2.Nivel4_Base:
+                intervaloEntrePulsos = 3.2f;
                 duracionPulso = 1.6f;
-                multiplicadorGravedadEnPulso = 0.4f;
-                impulsoVerticalExtra = 2.8f;
-                alternarGravedadEnPulso = true;
+                multiplicadorGravedadLiviana = 0.52f;
+                multiplicadorGravedadPesada = 1.65f;
+                impulsoVerticalLiviano = 2.6f;
+                empujonVerticalPesado = 1.8f;
+                break;
+
+            case DificultadGlitchBloque2.Nivel5_Saltos:
+                intervaloEntrePulsos = 2.4f;
+                duracionPulso = 1.9f;
+                multiplicadorGravedadLiviana = 0.40f;
+                multiplicadorGravedadPesada = 2.05f;
+                impulsoVerticalLiviano = 3.4f;
+                empujonVerticalPesado = 2.6f;
+                break;
+
+            case DificultadGlitchBloque2.Nivel6_Intenso:
+                intervaloEntrePulsos = 1.8f;
+                duracionPulso = 2.1f;
+                multiplicadorGravedadLiviana = 0.32f;
+                multiplicadorGravedadPesada = 2.40f;
+                impulsoVerticalLiviano = 4.0f;
+                empujonVerticalPesado = 3.2f;
                 break;
         }
     }
@@ -77,33 +107,39 @@ public class GlitchSalto : MonoBehaviour
             OnValidate();
         }
 
-        if (objetivoJugador != null)
+        if (rb2d == null)
         {
-            rb2d = objetivoJugador.GetComponent<Rigidbody2D>();
-            if (rb2d != null)
+            rb2d = GetComponentInParent<Rigidbody2D>();
+            if (rb2d == null)
             {
-                gravedadOriginal = rb2d.gravityScale;
+                rb2d = FindFirstObjectByType<Rigidbody2D>();
             }
+        }
 
-            if (spriteJugador == null)
-            {
-                spriteJugador = objetivoJugador.GetComponentInChildren<SpriteRenderer>();
-            }
+        if (spriteJugador == null && rb2d != null)
+        {
+            spriteJugador = rb2d.GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (rb2d != null)
+        {
+            gravedadOriginal = rb2d.gravityScale;
+            gravedadGuardada = true;
         }
 
         if (spriteJugador != null)
         {
             colorOriginal = spriteJugador.color;
+            colorGuardado = true;
         }
 
-        if (indicadorVisualGlitch != null)
-        {
-            indicadorVisualGlitch.SetActive(false);
-        }
+        pulsoActual = pulsoInicial;
+        enPulso = false;
+        AplicarEstadoVisual(false);
 
-        if (objetivoJugador != null && rb2d != null)
+        if (rb2d != null)
         {
-            cicloRoutine = StartCoroutine(CicloDePulsosSalto());
+            cicloRoutine = StartCoroutine(CicloPulsosSalto());
         }
     }
 
@@ -115,71 +151,121 @@ public class GlitchSalto : MonoBehaviour
             cicloRoutine = null;
         }
 
-        RestaurarEstadoNormal();
+        enPulso = false;
+        RestaurarFisicaYVisual();
     }
 
-    private IEnumerator CicloDePulsosSalto()
+    private IEnumerator CicloPulsosSalto()
     {
         while (true)
         {
             yield return new WaitForSeconds(intervaloEntrePulsos);
 
+            if (rb2d == null) continue;
+
             enPulso = true;
-            ActivarAvisoVisual(true);
+            AplicarEfectoFisicoAlIniciarPulso();
+            AplicarEstadoVisual(true);
 
-            if (rb2d != null)
-            {
-                if (Mathf.Abs(impulsoVerticalExtra) > 0.01f)
-                {
-                    rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, rb2d.linearVelocity.y + impulsoVerticalExtra);
-                }
+            yield return new WaitForSeconds(duracionPulso);
 
-                if (alternarGravedadEnPulso)
-                {
-                    float mitad = duracionPulso * 0.5f;
-                    rb2d.gravityScale = gravedadOriginal * multiplicadorGravedadEnPulso;
-                    yield return new WaitForSeconds(mitad);
-
-                    float gravedadPesada = gravedadOriginal * (1f + (1f - multiplicadorGravedadEnPulso));
-                    rb2d.gravityScale = gravedadPesada;
-                    yield return new WaitForSeconds(duracionPulso - mitad);
-                }
-                else
-                {
-                    rb2d.gravityScale = gravedadOriginal * multiplicadorGravedadEnPulso;
-                    yield return new WaitForSeconds(duracionPulso);
-                }
-            }
-            else
-            {
-                yield return new WaitForSeconds(duracionPulso);
-            }
-
-            RestaurarEstadoNormal();
             enPulso = false;
+            RestaurarFisicaYVisual();
+
+            if (alternarLivianoYPesada)
+            {
+                pulsoActual = (pulsoActual == TipoPulsoSalto.SaltoLiviano)
+                    ? TipoPulsoSalto.CaidaPesada
+                    : TipoPulsoSalto.SaltoLiviano;
+            }
         }
     }
 
-    private void ActivarAvisoVisual(bool activo)
+    private void FixedUpdate()
     {
-        if (spriteJugador != null)
+        if (!enPulso || rb2d == null || !gravedadGuardada) return;
+
+        float factor = (pulsoActual == TipoPulsoSalto.SaltoLiviano)
+            ? multiplicadorGravedadLiviana
+            : multiplicadorGravedadPesada;
+
+        rb2d.gravityScale = gravedadOriginal * factor;
+    }
+
+    private void LateUpdate()
+    {
+        if (!enPulso || !tenirSpriteEnPulso || spriteJugador == null) return;
+
+        spriteJugador.color = (pulsoActual == TipoPulsoSalto.SaltoLiviano)
+            ? colorPulsoLiviano
+            : colorPulsoPesado;
+    }
+
+    private void AplicarEfectoFisicoAlIniciarPulso()
+    {
+        if (!gravedadGuardada)
         {
-            spriteJugador.color = activo ? colorEnPulso : colorOriginal;
+            gravedadOriginal = rb2d.gravityScale;
+            gravedadGuardada = true;
         }
 
-        if (indicadorVisualGlitch != null)
+        if (pulsoActual == TipoPulsoSalto.SaltoLiviano)
         {
-            indicadorVisualGlitch.SetActive(activo);
+            rb2d.gravityScale = gravedadOriginal * multiplicadorGravedadLiviana;
+
+            if (impulsoVerticalLiviano > 0f)
+            {
+                float nuevaVy = Mathf.Max(rb2d.linearVelocity.y, impulsoVerticalLiviano);
+                rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, nuevaVy);
+            }
+        }
+        else
+        {
+            rb2d.gravityScale = gravedadOriginal * multiplicadorGravedadPesada;
+
+            if (empujonVerticalPesado > 0f)
+            {
+                float nuevaVy = Mathf.Min(rb2d.linearVelocity.y, -empujonVerticalPesado);
+                rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, nuevaVy);
+            }
         }
     }
 
-    private void RestaurarEstadoNormal()
+    private void AplicarEstadoVisual(bool activo)
     {
-        ActivarAvisoVisual(false);
+        if (indicadorPulsoActivo != null)
+        {
+            indicadorPulsoActivo.SetActive(activo);
+        }
 
-        if (rb2d != null)
+        if (!tenirSpriteEnPulso || spriteJugador == null) return;
+
+        if (!activo)
+        {
+            if (colorGuardado)
+            {
+                spriteJugador.color = colorOriginal;
+            }
+            return;
+        }
+
+        spriteJugador.color = (pulsoActual == TipoPulsoSalto.SaltoLiviano)
+            ? colorPulsoLiviano
+            : colorPulsoPesado;
+    }
+
+    private void RestaurarFisicaYVisual()
+    {
+        if (rb2d != null && gravedadGuardada)
         {
             rb2d.gravityScale = gravedadOriginal;
         }
+
+        AplicarEstadoVisual(false);
+    }
+
+    public bool EstaEnPulso()
+    {
+        return enPulso;
     }
 }
