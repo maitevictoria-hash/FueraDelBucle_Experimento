@@ -14,47 +14,123 @@ public class NivelSelector : MonoBehaviour
     [Header("Clave nivel completado")]
     public string claveNivel;
 
-    // Usamos static para que el cheat aplique a todos los botones a la vez
-    private static bool cheatDesbloqueoActivo = false;
-    public static bool CheatDesbloqueoActivo => cheatDesbloqueoActivo;
+    [Header("Modo Glitch (separa guardado del modo normal)")]
+    public bool esModoGlitch = false;
+    public string prefijoGlitch = "Glitch_";
+    public int totalNiveles = 10;
+
+    // Cheats separados por mapa
+    private static bool cheatNormalActivo = false;
+    private static bool cheatGlitchActivo = false;
+
+    public static bool CheatDesbloqueoActivo => cheatNormalActivo || cheatGlitchActivo;
+
+    private string ClaveDesbloqueado => esModoGlitch ? $"{prefijoGlitch}NivelDesbloqueado" : "NivelDesbloqueado";
+    private string ClaveCompletado => esModoGlitch ? $"{prefijoGlitch}{claveNivel}" : claveNivel;
+
+    private bool CheatActivo
+    {
+        get => esModoGlitch ? cheatGlitchActivo : cheatNormalActivo;
+        set
+        {
+            if (esModoGlitch) cheatGlitchActivo = value;
+            else cheatNormalActivo = value;
+        }
+    }
 
     void OnEnable()
     {
+        // Si es el mapa Glitch y nunca se inicializó, arranca solo con el Nivel 1
+        if (esModoGlitch && PlayerPrefs.GetInt("Glitch_Inicializado", 0) == 0)
+        {
+            InicializarGlitchSoloNivel1(prefijoGlitch, totalNiveles);
+        }
+
         ActualizarEstado();
     }
 
     void Update()
     {
-        // Al presionar L, activamos el cheat y actualizamos el estado
+        // L: desbloquea todos los niveles de este mapa
         if (Input.GetKeyDown(KeyCode.L))
         {
-            cheatDesbloqueoActivo = true;
-            ActualizarEstado();
+            CheatActivo = true;
+            ActualizarTodosLosSelectores();
         }
 
-        // Al presionar P, avanzamos progreso de prueba y actualizamos el estado
+        // P: vuelve a que solo esté desbloqueado el Nivel 1 en este mapa
         if (Input.GetKeyDown(KeyCode.P))
         {
-            int actual = PlayerPrefs.GetInt("NivelDesbloqueado", 1);
-            if (actual < 10)
+            ResetearSoloNivel1();
+        }
+    }
+
+    /// <summary>
+    /// Llamá esto una sola vez al desbloquear el Modo Glitch (por ej., al completar el Nivel 10)
+    /// para garantizar que arranque solo con el Nivel 1 desbloqueado.
+    /// </summary>
+    public static void InicializarGlitchSoloNivel1(string prefijo = "Glitch_", int cantidadNiveles = 10)
+    {
+        cheatGlitchActivo = false;
+        PlayerPrefs.SetInt($"{prefijo}NivelDesbloqueado", 1);
+
+        for (int i = 1; i <= cantidadNiveles; i++)
+        {
+            PlayerPrefs.DeleteKey($"{prefijo}Nivel{i}_Completado");
+            PlayerPrefs.DeleteKey($"{prefijo}Nivel{i}");
+        }
+
+        PlayerPrefs.SetInt("Glitch_Inicializado", 1);
+        PlayerPrefs.Save();
+    }
+
+    private void ResetearSoloNivel1()
+    {
+        CheatActivo = false;
+        PlayerPrefs.SetInt(ClaveDesbloqueado, 1);
+
+        if (!string.IsNullOrEmpty(claveNivel))
+        {
+            PlayerPrefs.DeleteKey(ClaveCompletado);
+            PlayerPrefs.DeleteKey(claveNivel);
+        }
+
+        string pref = esModoGlitch ? prefijoGlitch : "";
+        for (int i = 1; i <= totalNiveles; i++)
+        {
+            PlayerPrefs.DeleteKey($"{pref}Nivel{i}_Completado");
+            PlayerPrefs.DeleteKey($"{pref}Nivel{i}");
+        }
+
+        if (esModoGlitch)
+        {
+            PlayerPrefs.SetInt("Glitch_Inicializado", 1);
+        }
+
+        PlayerPrefs.Save();
+        ActualizarTodosLosSelectores();
+    }
+
+    private void ActualizarTodosLosSelectores()
+    {
+        NivelSelector[] selectores = FindObjectsByType<NivelSelector>(FindObjectsSortMode.None);
+        foreach (NivelSelector selector in selectores)
+        {
+            if (selector.esModoGlitch == esModoGlitch)
             {
-                PlayerPrefs.SetInt("NivelDesbloqueado", actual + 1);
-                PlayerPrefs.Save();
+                selector.ActualizarEstado();
             }
-            cheatDesbloqueoActivo = true;
-            ActualizarEstado();
         }
     }
 
     public void ActualizarEstado()
     {
         Button boton = GetComponent<Button>();
-        int nivelDesbloqueado = PlayerPrefs.GetInt("NivelDesbloqueado", 1);
+        int nivelDesbloqueado = PlayerPrefs.GetInt(ClaveDesbloqueado, 1);
 
         if (boton != null)
         {
-            // El nivel está desbloqueado si su número es menor/igual al guardado, O si el cheat está activo
-            bool estaDesbloqueado = (numeroNivel <= nivelDesbloqueado) || cheatDesbloqueoActivo;
+            bool estaDesbloqueado = (numeroNivel <= nivelDesbloqueado) || CheatActivo;
             boton.interactable = estaDesbloqueado;
 
             if (spriteBloqueado != null)
@@ -63,13 +139,10 @@ public class NivelSelector : MonoBehaviour
             }
         }
 
-        if (PlayerPrefs.GetInt(claveNivel, 0) == 1 || cheatDesbloqueoActivo)
+        if (cuadradoCompletado != null)
         {
-            if (cuadradoCompletado != null) cuadradoCompletado.SetActive(true);
-        }
-        else
-        {
-            if (cuadradoCompletado != null) cuadradoCompletado.SetActive(false);
+            bool completado = (PlayerPrefs.GetInt(ClaveCompletado, 0) == 1) || CheatActivo;
+            cuadradoCompletado.SetActive(completado);
         }
     }
 }

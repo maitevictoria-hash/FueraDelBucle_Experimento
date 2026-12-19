@@ -314,6 +314,9 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 1263669110}
   numeroNivel: 9
   claveNivel: Nivel9Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
 --- !u!1 &121925500
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,7 +367,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.4, y: 2.4, z: 2.4}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 489997734}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -673,6 +677,9 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 730981756}
   numeroNivel: 4
   claveNivel: Nivel4Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
 --- !u!1 &274866164
 GameObject:
   m_ObjectHideFlags: 0
@@ -899,6 +906,9 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 1218574529}
   numeroNivel: 2
   claveNivel: Nivel2Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
 --- !u!1 &345380394
 GameObject:
   m_ObjectHideFlags: 0
@@ -1257,6 +1267,9 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 133993097}
   numeroNivel: 3
   claveNivel: Nivel3Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
 --- !u!1 &440040151
 GameObject:
   m_ObjectHideFlags: 0
@@ -1483,6 +1496,114 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 1267761231}
   numeroNivel: 6
   claveNivel: Nivel6Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
+--- !u!1 &489997733
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 489997734}
+  - component: {fileID: 489997737}
+  - component: {fileID: 489997736}
+  - component: {fileID: 489997735}
+  m_Layer: 0
+  m_Name: 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &489997734
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489997733}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: -146.9, y: -88.8, z: 15.061481}
+  m_LocalScale: {x: 5.5674872, y: 3.5088787, z: 2.2174454}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 121925502}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &489997735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489997733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 869d4acd126a58143a0e8e08be5567cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  camara: {fileID: 0}
+  intensidadParallax: 0.05
+--- !u!23 &489997736
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489997733}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 0e0421bebae5eaf4386892c26d4833f1, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &489997737
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489997733}
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &490197417
 GameObject:
   m_ObjectHideFlags: 0
@@ -2083,15 +2204,15 @@ RectTransform:
   m_GameObject: {fileID: 900000010}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.4, y: 2.4, z: 2.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1122286457}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 699.99994, y: 349.99997}
+  m_AnchoredPosition: {x: 399.99997, y: 224.99998}
+  m_SizeDelta: {x: 799.99994, y: 449.99997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &900000012
 CanvasRenderer:
@@ -2489,6 +2610,9 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 2001305636}
   numeroNivel: 8
   claveNivel: Nivel8Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
 --- !u!1 &1044552664
 GameObject:
   m_ObjectHideFlags: 0
@@ -2798,8 +2922,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 900000011}
+  m_Children: []
   m_Father: {fileID: 490197421}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -3187,6 +3310,9 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 883354917}
   numeroNivel: 10
   claveNivel: Nivel10Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
 --- !u!1 &1263669110
 GameObject:
   m_ObjectHideFlags: 0
@@ -3563,6 +3689,9 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 1222415284}
   numeroNivel: 7
   claveNivel: Nivel7Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
 --- !u!1 &1664157863
 GameObject:
   m_ObjectHideFlags: 0
@@ -3789,6 +3918,9 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 274866164}
   numeroNivel: 5
   claveNivel: Nivel5Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
 --- !u!1 &1844102125
 GameObject:
   m_ObjectHideFlags: 0
@@ -3939,6 +4071,9 @@ MonoBehaviour:
   spriteBloqueado: {fileID: 0}
   numeroNivel: 1
   claveNivel: Nivel1Completado
+  esModoGlitch: 1
+  prefijoGlitch: Glitch_
+  totalNiveles: 10
 --- !u!1 &1971747685
 GameObject:
   m_ObjectHideFlags: 0
@@ -4161,3 +4296,4 @@ SceneRoots:
   - {fileID: 1129706312}
   - {fileID: 766067972}
   - {fileID: 121925502}
+  - {fileID: 900000011}

@@ -284,6 +284,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 1043580881}
+    - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
+      propertyPath: tiempoEntreDisparos
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.22950001
@@ -2053,7 +2057,7 @@ MonoBehaviour:
   capaPlataformas:
     serializedVersion: 2
     m_Bits: 640
-  velocidadMovimiento: 8
+  velocidadMovimiento: 5.5
   velocidadAgachado: 5
   fuerzaSalto: 8
   multiplicadorSubida: 2
@@ -8059,16 +8063,16 @@ MonoBehaviour:
   usarEscalaPorDificultad: 1
   objetivoJugador: {fileID: 295255241}
   intervaloEntrePulsos: 2.8
-  segundosEnCadaDireccion: 1.5
+  segundosEnCadaDireccion: 1.4
   cambiosDireccionPorCiclo: 2
   invertirDireccionHorizontal: 1
   avanzarSuaveEnDireccion: 1
-  velocidadSuaveX: 1.4
+  velocidadSuaveX: 1.1
   variarTamanoSostenido: 1
-  segundosEnCadaTamano: 2.8
+  segundosEnCadaTamano: 2.7
   factorChico: 0.85
   factorMediano: 1
-  factorGrande: 1.1
+  factorGrande: 1.08
   spriteJugador: {fileID: 0}
   colorPulsoA: {r: 1, g: 0.15, b: 0.85, a: 1}
   colorPulsoB: {r: 0.1, g: 1, b: 1, a: 1}
