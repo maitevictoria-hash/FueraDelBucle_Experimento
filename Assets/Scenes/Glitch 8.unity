@@ -7032,6 +7032,64 @@ MonoBehaviour:
   usarCondicionEstrellas: 0
   estrellasRequeridas: 1
   pausarAlPerder: 1
+--- !u!1 &838629611
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 838629613}
+  - component: {fileID: 838629612}
+  m_Layer: 0
+  m_Name: Modo 1 Sonido
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &838629612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 838629611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ea9a9d92e436e468ee043ed354ba04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  nivel: 2
+  usarEscalaPorNivel: 1
+  intervaloEntrePulsos: 2.2
+  duracionPulso: 1.6
+  contenedorFondo: {fileID: 518893670}
+  tinteGlitchFondo: {r: 0.82, g: 0.72, b: 1, a: 1}
+  camaraObjetivo: {fileID: 0}
+  inclinarCamaraSuave: 1
+  anguloMaximoMareo: 0.85
+  velocidadMareo: 5
+  zoomSutilCamara: 1
+  variacionZoomPorcentaje: 0.035
+  sfxSource: {fileID: 0}
+  clipPulsoGlitch: {fileID: 0}
+--- !u!4 &838629613
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 838629611}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 80.67, y: 1.57, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &876882762
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14378,7 +14436,7 @@ MonoBehaviour:
     m_Bits: 64
   jugadorEnRango: 0
   proyectil: {fileID: 7323252962293113382, guid: 3159d34860195f0498ee5faf79f19dc0, type: 3}
-  tiempoEntreDisparos: 1.5
+  tiempoEntreDisparos: 1
   dispararSiempre: 0
   audioSource: {fileID: 0}
   muerte: {fileID: 8300000, guid: 4901543bde7ae6942827bf7717309db9, type: 3}
@@ -16216,7 +16274,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7300000011}
   - component: {fileID: 7300000012}
-  - component: {fileID: 7300000013}
   m_Layer: 0
   m_Name: PresentacionSentinel2
   m_TagString: Untagged
@@ -16285,32 +16342,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.5, y: 9}
   m_EdgeRadius: 0
---- !u!114 &7300000013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7300000010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79e9927f65ca48af80a9279e221e3c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PaneoPresentacion
-  foco: {fileID: 905872231}
-  camara: {fileID: 0}
-  duracionIda: 1.8
-  segundosEnFoco: 2
-  duracionVuelta: 1.8
-  tagJugador: Player
-  soloUnaVez: 1
-  mostrarMarco: 1
-  imagenMarco: {fileID: 21300000, guid: 781ab500816e651dff6958f5a05f42d7, type: 3}
-  rutaVideoMarco: Presentacion/Sentinel2_video
-  centroMarco: {x: 0.5, y: 0.5}
-  altoDelMarco: 0.54
-  iluminarFoco: 1
-  duracionFade: 0.8
 --- !u!1 &9100000801
 GameObject:
   m_ObjectHideFlags: 0
@@ -16624,3 +16655,4 @@ SceneRoots:
   - {fileID: 1175404408}
   - {fileID: 876882762}
   - {fileID: 1940711759}
+  - {fileID: 838629613}

@@ -289,6 +289,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
+      propertyPath: velocidad
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: controladorSuelo
       value: 
       objectReference: {fileID: 927105754}
@@ -611,8 +615,12 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4479360162183971691, guid: e1c4b8b0ac9bc6142b9cb67da9a8785a, type: 3}
+      propertyPath: tiempoAturdido
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4479360162183971691, guid: e1c4b8b0ac9bc6142b9cb67da9a8785a, type: 3}
       propertyPath: tiempoEntreDisparos
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2524,6 +2532,10 @@ PrefabInstance:
       propertyPath: distanciaLinea
       value: 7.07
       objectReference: {fileID: 0}
+    - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
+      propertyPath: tiempoEntreDisparos
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 40.57
@@ -3754,6 +3766,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 317621240}
+    - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
+      propertyPath: tiempoEntreDisparos
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 71.44
@@ -4910,10 +4926,9 @@ MonoBehaviour:
   duracionPulso: 1.9
   alternarLivianoYPesada: 1
   pulsoInicial: 0
-  multiplicadorGravedadLiviana: 0.4
-  multiplicadorGravedadPesada: 2.05
-  impulsoVerticalLiviano: 3.4
-  empujonVerticalPesado: 2.6
+  multiplicadorGravedadLiviana: 0.55
+  multiplicadorGravedadPesada: 1.35
+  impulsoVerticalLiviano: 2.4
   indicadorPulsoActivo: {fileID: 0}
   tenirSpriteEnPulso: 1
   colorPulsoLiviano: {r: 0.35, g: 0.95, b: 1, a: 1}
@@ -4952,6 +4967,10 @@ PrefabInstance:
     - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: distanciaLinea
       value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
+      propertyPath: tiempoEntreDisparos
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5209,6 +5228,64 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69e3b98965fa1de48a1afda1361dfc53, type: 3}
+--- !u!1 &573443839
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 573443841}
+  - component: {fileID: 573443840}
+  m_Layer: 0
+  m_Name: Modo 1 Sonido
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &573443840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573443839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ea9a9d92e436e468ee043ed354ba04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  nivel: 2
+  usarEscalaPorNivel: 1
+  intervaloEntrePulsos: 2.2
+  duracionPulso: 1.6
+  contenedorFondo: {fileID: 639219869}
+  tinteGlitchFondo: {r: 0.82, g: 0.72, b: 1, a: 1}
+  camaraObjetivo: {fileID: 0}
+  inclinarCamaraSuave: 1
+  anguloMaximoMareo: 0.85
+  velocidadMareo: 5
+  zoomSutilCamara: 1
+  variacionZoomPorcentaje: 0.035
+  sfxSource: {fileID: 0}
+  clipPulsoGlitch: {fileID: 0}
+--- !u!4 &573443841
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573443839}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 80.67, y: 1.57, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &583009322 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2627796686816019753, guid: 4d6140eb25ef5fc4a91f3400dea1c97e, type: 3}
@@ -8110,6 +8187,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 934021113}
+    - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
+      propertyPath: tiempoEntreDisparos
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 49.83
@@ -8439,6 +8520,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 983398625}
+    - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
+      propertyPath: tiempoEntreDisparos
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 77.76796
@@ -8601,6 +8686,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
+      propertyPath: velocidad
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: controladorSuelo
       value: 
@@ -8889,37 +8978,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5779546442867524048, guid: 69e3b98965fa1de48a1afda1361dfc53, type: 3}
   m_PrefabInstance: {fileID: 278273938}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1044951465 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2373498453144049250, guid: 69e3b98965fa1de48a1afda1361dfc53, type: 3}
-  m_PrefabInstance: {fileID: 2062727449}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1044951469
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1044951465}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79e9927f65ca48af80a9279e221e3c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PaneoPresentacion
-  foco: {fileID: 1120898750}
-  camara: {fileID: 0}
-  duracionIda: 1.8
-  segundosEnFoco: 2
-  duracionVuelta: 1.8
-  tagJugador: Player
-  soloUnaVez: 1
-  mostrarMarco: 1
-  imagenMarco: {fileID: 0}
-  rutaVideoMarco: 
-  centroMarco: {x: 0.5, y: 0.5}
-  altoDelMarco: 0.54
-  iluminarFoco: 1
-  duracionFade: 0.8
 --- !u!1 &1087157735
 GameObject:
   m_ObjectHideFlags: 0
@@ -9906,11 +9964,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &1120898750 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 720869771920484026, guid: e1c4b8b0ac9bc6142b9cb67da9a8785a, type: 3}
-  m_PrefabInstance: {fileID: 33634706}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1121531372 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5779546442867524048, guid: 69e3b98965fa1de48a1afda1361dfc53, type: 3}
@@ -10072,6 +10125,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
+      propertyPath: velocidad
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: controladorSuelo
       value: 
@@ -10939,6 +10996,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
+      propertyPath: velocidad
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: controladorSuelo
       value: 
@@ -14053,8 +14114,12 @@ PrefabInstance:
       value: "REPEATER20-DISE\xD1O-RIG 2 (3)"
       objectReference: {fileID: 0}
     - target: {fileID: 4479360162183971691, guid: e1c4b8b0ac9bc6142b9cb67da9a8785a, type: 3}
+      propertyPath: tiempoAturdido
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4479360162183971691, guid: e1c4b8b0ac9bc6142b9cb67da9a8785a, type: 3}
       propertyPath: tiempoEntreDisparos
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15034,10 +15099,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2373498453144049250, guid: 69e3b98965fa1de48a1afda1361dfc53, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1044951469}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69e3b98965fa1de48a1afda1361dfc53, type: 3}
 --- !u!1 &2086450224
 GameObject:
@@ -15092,6 +15154,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
+      propertyPath: velocidad
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: controladorSuelo
       value: 
@@ -15498,8 +15564,12 @@ PrefabInstance:
       value: "REPEATER20-DISE\xD1O-RIG 2 (2)"
       objectReference: {fileID: 0}
     - target: {fileID: 4479360162183971691, guid: e1c4b8b0ac9bc6142b9cb67da9a8785a, type: 3}
+      propertyPath: tiempoAturdido
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4479360162183971691, guid: e1c4b8b0ac9bc6142b9cb67da9a8785a, type: 3}
       propertyPath: tiempoEntreDisparos
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16245,3 +16315,4 @@ SceneRoots:
   - {fileID: 639219869}
   - {fileID: 87657780}
   - {fileID: 473130653}
+  - {fileID: 573443841}

@@ -30,18 +30,15 @@ public class GlitchSalto : MonoBehaviour
     [SerializeField] private bool alternarLivianoYPesada = true;
     [SerializeField] private TipoPulsoSalto pulsoInicial = TipoPulsoSalto.SaltoLiviano;
 
-    [Header("Peso en los Saltos (Gravedad e Impulso)")]
+    [Header("Peso en los Saltos (sin trabas al avanzar)")]
     [Tooltip("Multiplicador de gravityScale cuando el salto se siente liviano/flotante.")]
-    [SerializeField][Range(0.2f, 1.0f)] private float multiplicadorGravedadLiviana = 0.42f;
-    [Tooltip("Multiplicador de gravityScale cuando la caída/salto se siente pesado.")]
-    [SerializeField][Range(1.0f, 2.8f)] private float multiplicadorGravedadPesada = 1.95f;
+    [SerializeField][Range(0.2f, 1.0f)] private float multiplicadorGravedadLiviana = 0.55f;
+    [Tooltip("Multiplicador de gravityScale cuando la caída se siente más pesada (sin golpe).")]
+    [SerializeField][Range(1.0f, 1.8f)] private float multiplicadorGravedadPesada = 1.35f;
     [Tooltip("Impulso vertical suave al arrancar un pulso de Salto Liviano (0 = sin impulso).")]
-    [SerializeField][Range(0f, 6.5f)] private float impulsoVerticalLiviano = 3.2f;
-    [Tooltip("Empujón suave hacia abajo al arrancar un pulso de Caída Pesada (0 = sin empujón).")]
-    [SerializeField][Range(0f, 6.5f)] private float empujonVerticalPesado = 2.4f;
+    [SerializeField][Range(0f, 6.5f)] private float impulsoVerticalLiviano = 2.2f;
 
     [Header("Aviso Visual del Pulso (sin tocar posición)")]
-    [Tooltip("Objeto opcional (ícono, aura o cartel) que se enciende mientras el pulso está activo.")]
     [SerializeField] private GameObject indicadorPulsoActivo;
     [SerializeField] private bool tenirSpriteEnPulso = true;
     [SerializeField] private Color colorPulsoLiviano = new Color(0.35f, 0.95f, 1f, 1f);
@@ -57,15 +54,8 @@ public class GlitchSalto : MonoBehaviour
 
     private void OnValidate()
     {
-        if (intervaloEntrePulsos < 0.5f)
-        {
-            intervaloEntrePulsos = 0.5f;
-        }
-
-        if (duracionPulso < 0.4f)
-        {
-            duracionPulso = 0.4f;
-        }
+        if (intervaloEntrePulsos < 0.5f) intervaloEntrePulsos = 0.5f;
+        if (duracionPulso < 0.4f) duracionPulso = 0.4f;
 
         if (!usarEscalaPorNivel) return;
 
@@ -74,46 +64,37 @@ public class GlitchSalto : MonoBehaviour
             case DificultadGlitchBloque2.Nivel4_Base:
                 intervaloEntrePulsos = 3.2f;
                 duracionPulso = 1.6f;
-                multiplicadorGravedadLiviana = 0.52f;
-                multiplicadorGravedadPesada = 1.65f;
-                impulsoVerticalLiviano = 2.6f;
-                empujonVerticalPesado = 1.8f;
+                multiplicadorGravedadLiviana = 0.65f;
+                multiplicadorGravedadPesada = 1.20f;
+                impulsoVerticalLiviano = 1.8f;
                 break;
 
             case DificultadGlitchBloque2.Nivel5_Saltos:
                 intervaloEntrePulsos = 2.4f;
                 duracionPulso = 1.9f;
-                multiplicadorGravedadLiviana = 0.40f;
-                multiplicadorGravedadPesada = 2.05f;
-                impulsoVerticalLiviano = 3.4f;
-                empujonVerticalPesado = 2.6f;
+                multiplicadorGravedadLiviana = 0.55f;
+                multiplicadorGravedadPesada = 1.35f;
+                impulsoVerticalLiviano = 2.4f;
                 break;
 
             case DificultadGlitchBloque2.Nivel6_Intenso:
                 intervaloEntrePulsos = 1.8f;
                 duracionPulso = 2.1f;
-                multiplicadorGravedadLiviana = 0.32f;
-                multiplicadorGravedadPesada = 2.40f;
-                impulsoVerticalLiviano = 4.0f;
-                empujonVerticalPesado = 3.2f;
+                multiplicadorGravedadLiviana = 0.45f;
+                multiplicadorGravedadPesada = 1.50f;
+                impulsoVerticalLiviano = 3.0f;
                 break;
         }
     }
 
     private void OnEnable()
     {
-        if (usarEscalaPorNivel)
-        {
-            OnValidate();
-        }
+        if (usarEscalaPorNivel) OnValidate();
 
         if (rb2d == null)
         {
             rb2d = GetComponentInParent<Rigidbody2D>();
-            if (rb2d == null)
-            {
-                rb2d = FindFirstObjectByType<Rigidbody2D>();
-            }
+            if (rb2d == null) rb2d = FindFirstObjectByType<Rigidbody2D>();
         }
 
         if (spriteJugador == null && rb2d != null)
@@ -221,13 +202,8 @@ public class GlitchSalto : MonoBehaviour
         }
         else
         {
+            // Sin golpe hacia abajo: solo subimos un poco la gravedad
             rb2d.gravityScale = gravedadOriginal * multiplicadorGravedadPesada;
-
-            if (empujonVerticalPesado > 0f)
-            {
-                float nuevaVy = Mathf.Min(rb2d.linearVelocity.y, -empujonVerticalPesado);
-                rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, nuevaVy);
-            }
         }
     }
 
@@ -242,10 +218,7 @@ public class GlitchSalto : MonoBehaviour
 
         if (!activo)
         {
-            if (colorGuardado)
-            {
-                spriteJugador.color = colorOriginal;
-            }
+            if (colorGuardado) spriteJugador.color = colorOriginal;
             return;
         }
 
@@ -264,8 +237,5 @@ public class GlitchSalto : MonoBehaviour
         AplicarEstadoVisual(false);
     }
 
-    public bool EstaEnPulso()
-    {
-        return enPulso;
-    }
+    public bool EstaEnPulso() => enPulso;
 }
