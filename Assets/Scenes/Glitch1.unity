@@ -1535,7 +1535,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: MapaNiveles
+          m_StringArgument: MapaNivelesGlitch
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &175833327
@@ -2146,7 +2146,7 @@ MonoBehaviour:
   opacidadImpactoPhase: 0.5
   duraciondeinvulnerabilidad: 1.5
   retrasoReinicio: 0.5
-  sonidoMuerte: {fileID: 8300000, guid: 019454ded3361b04ab1e3e51c7c72b94, type: 3}
+  sonidoMuerte: {fileID: 8300000, guid: 42b70c177cf58964d93101e2ea8ba652, type: 3}
   volumenMuerte: 1
   tagLuzVisibilidad: IVisibilidadJugador
   duracionApagadoLuz: 1
@@ -6088,67 +6088,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1365609928}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1411228392
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1411228394}
-  - component: {fileID: 1411228393}
-  m_Layer: 0
-  m_Name: FondoGlitchUniversal
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &1411228393
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1411228392}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3af7e61ec838a247bdb1df415217814, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  canvasSortOrder: 1
-  camaraUI: {fileID: 2145413350}
-  distanciaPlanoCamara: 5
-  cantidadBarras: 22
-  anchoBarraRango: {x: 1.5, y: 9.5}
-  altoBarraRango: {x: 0.04, y: 0.24}
-  opacidadMaxima: 0.72
-  intervaloEntreRafagas: 1.6
-  duracionRafagaRango: {x: 0.12, y: 0.45}
-  tiempoEntreSaltos: 0.05
-  modoContinuoSuave: 0
-  paletaColores:
-  - {r: 0.15, g: 1, b: 0.95, a: 1}
-  - {r: 1, g: 0.18, b: 0.45, a: 1}
-  - {r: 0.35, g: 1, b: 0.25, a: 1}
-  - {r: 0.25, g: 0.55, b: 1, a: 1}
-  - {r: 1, g: 1, b: 1, a: 1}
---- !u!4 &1411228394
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1411228392}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 37.34503, y: 1.3983765, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1.4999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1416943177
 GameObject:
   m_ObjectHideFlags: 0
@@ -9011,6 +8950,7 @@ GameObject:
   - component: {fileID: 2145413349}
   - component: {fileID: 2145413348}
   - component: {fileID: 2145413352}
+  - component: {fileID: 2145413353}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -9158,6 +9098,25 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &2145413353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2145413347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3af7e61ec838a247bdb1df415217814, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FondoGlitch
+  ancho: 320
+  alto: 180
+  intervaloActualizacion: 0.08
+  densidadLineas: 0.16
+  opacidad: 0.85
+  sortingOrder: -100
+  usarTiempoReal: 1
 --- !u!1001 &7200000001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10075,6 +10034,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 2145413351}
   - {fileID: 588318747}
+  - {fileID: 77341245}
   - {fileID: 7342890002634299926}
   - {fileID: 6229527976217559576}
   - {fileID: 124435938}
@@ -10103,5 +10063,3 @@ SceneRoots:
   - {fileID: 1512638494}
   - {fileID: 2092456858}
   - {fileID: 575020821}
-  - {fileID: 1411228394}
-  - {fileID: 77341245}

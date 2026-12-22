@@ -1,9 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(AudioSource))]
 public class GlitchFreno : MonoBehaviour
 {
-
     public enum DificultadGlitchBloque3
     {
         Nivel7_Base = 7,
@@ -33,10 +33,26 @@ public class GlitchFreno : MonoBehaviour
     [Tooltip("Escala de tiempo durante Acelerón (ej: 1.22 = 22% más rápido).")]
     [SerializeField][Range(1.05f, 1.65f)] private float escalaAceleron = 1.22f;
 
+    [Header("Audio Cámara Lenta")]
+    [Tooltip("Arrastrá acá tu archivo .mp3 para cámara lenta.")]
+    [SerializeField] private AudioClip audioCamaraLenta;
+    [SerializeField][Range(0f, 1f)] private float volumenCamaraLenta = 0.8f;
+    [Tooltip("Si está activo, el MP3 se repite mientras dure la cámara lenta. Si no, suena una vez por pulso.")]
+    [SerializeField] private bool repetirMientrasDura = true;
+    [Tooltip("Si está activo, el pitch del audio también baja acompañando la cámara lenta.")]
+    [SerializeField] private bool bajarPitchConTiempo = false;
+
+    private AudioSource audioSource;
     private float fixedDeltaOriginal;
     private TipoPulsoTiempo pulsoActual;
     private bool enPulso;
     private Coroutine cicloRoutine;
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+    }
 
     private void OnValidate()
     {
@@ -88,6 +104,7 @@ public class GlitchFreno : MonoBehaviour
         pulsoActual = pulsoInicial;
         enPulso = false;
 
+        DetenerAudioCamaraLenta();
         cicloRoutine = StartCoroutine(CicloPulsosTiempo());
     }
 
@@ -100,6 +117,7 @@ public class GlitchFreno : MonoBehaviour
         }
 
         enPulso = false;
+        DetenerAudioCamaraLenta();
         RestaurarTiempo();
     }
 
@@ -112,9 +130,19 @@ public class GlitchFreno : MonoBehaviour
             enPulso = true;
             AplicarEscalaTiempoPulso();
 
+            if (pulsoActual == TipoPulsoTiempo.CamaraLenta)
+            {
+                ReproducirAudioCamaraLenta();
+            }
+            else
+            {
+                DetenerAudioCamaraLenta();
+            }
+
             yield return new WaitForSecondsRealtime(duracionPulso);
 
             enPulso = false;
+            DetenerAudioCamaraLenta();
             RestaurarTiempo();
 
             if (alternarLentoYRapido)
@@ -128,11 +156,23 @@ public class GlitchFreno : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!enPulso) return;
+        if (!enPulso)
+        {
+            if (audioSource != null && audioSource.isPlaying)
+            {
+                DetenerAudioCamaraLenta();
+            }
+            return;
+        }
 
         if (Time.timeScale > 0f)
         {
             AplicarEscalaTiempoPulso();
+        }
+        else if (audioSource != null && audioSource.isPlaying)
+        {
+            // Si el juego está pausado (timeScale == 0), frena el audio de cámara lenta.
+            audioSource.Pause();
         }
     }
 
@@ -156,6 +196,30 @@ public class GlitchFreno : MonoBehaviour
         {
             Time.fixedDeltaTime = fixedDeltaOriginal;
         }
+    }
+
+    private void ReproducirAudioCamaraLenta()
+    {
+        if (audioSource == null || audioCamaraLenta == null) return;
+
+        audioSource.clip = audioCamaraLenta;
+        audioSource.volume = volumenCamaraLenta;
+        audioSource.loop = repetirMientrasDura;
+        audioSource.pitch = bajarPitchConTiempo ? escalaCamaraLenta : 1f;
+
+        if (!audioSource.isPlaying)
+        {
+            audioSource.Play();
+        }
+    }
+
+    private void DetenerAudioCamaraLenta()
+    {
+        if (audioSource == null) return;
+
+        audioSource.Stop();
+        audioSource.loop = false;
+        audioSource.pitch = 1f;
     }
 
     public bool EstaEnPulso()

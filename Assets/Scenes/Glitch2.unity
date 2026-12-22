@@ -1923,7 +1923,7 @@ MonoBehaviour:
   opacidadImpactoPhase: 0.5
   duraciondeinvulnerabilidad: 1.5
   retrasoReinicio: 0.5
-  sonidoMuerte: {fileID: 8300000, guid: 019454ded3361b04ab1e3e51c7c72b94, type: 3}
+  sonidoMuerte: {fileID: 8300000, guid: 42b70c177cf58964d93101e2ea8ba652, type: 3}
   volumenMuerte: 1
   tagLuzVisibilidad: IVisibilidadJugador
   duracionApagadoLuz: 1
@@ -2855,6 +2855,7 @@ GameObject:
   - component: {fileID: 397489927}
   - component: {fileID: 397489930}
   - component: {fileID: 397489931}
+  - component: {fileID: 397489932}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3002,6 +3003,28 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &397489932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 397489926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3af7e61ec838a247bdb1df415217814, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FondoGlitch
+  ancho: 320
+  alto: 180
+  intervaloActualizacion: 0.28
+  densidadLineas: 0.08
+  opacidad: 0.38
+  usarRafagasSuaves: 1
+  duracionRafaga: 1.4
+  duracionPausa: 2.2
+  sortingOrder: -100
+  usarTiempoReal: 1
 --- !u!1 &403420687
 GameObject:
   m_ObjectHideFlags: 0
@@ -5719,7 +5742,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: MapaNiveles
+          m_StringArgument: MapaNivelesGlitch
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &978532318

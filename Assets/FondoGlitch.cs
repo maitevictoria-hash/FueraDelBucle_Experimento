@@ -1,195 +1,165 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+
 public class FondoGlitch : MonoBehaviour
 {
-    [Header("Overlay UI (no toca Z ni capas del mundo)")]
-    [Tooltip("Sorting Order del Canvas de glitch. Bajalo si tapa diálogos/menús.")]
-    [SerializeField] private int canvasSortOrder = 1;
-    [Tooltip("Si lo dejás vacío, usa ScreenSpaceOverlay. Si asignás cámara, usa ScreenSpaceCamera.")]
-    [SerializeField] private Camera camaraUI;
-    [SerializeField] private float distanciaPlanoCamara = 5f;
+    [Header("Resolución del Glitch")]
+    [SerializeField] private int ancho = 320;
+    [SerializeField] private int alto = 180;
 
-    [Header("Cantidad y forma de las franjas")]
-    [SerializeField][Range(4, 60)] private int cantidadBarras = 22;
-    [SerializeField] private Vector2 anchoBarraRango = new Vector2(120f, 700f);
-    [SerializeField] private Vector2 altoBarraRango = new Vector2(2f, 14f);
-    [SerializeField][Range(0f, 1f)] private float opacidadMaxima = 0.72f;
+    [Header("Ritmo y Confort Visual")]
+    [Tooltip("Más alto = más lento (0.25 - 0.45 se siente más suave).")]
+    [SerializeField] private float intervaloActualizacion = 0.28f;
+    [SerializeField][Range(0f, 1f)] private float densidadLineas = 0.08f;
+    [SerializeField][Range(0f, 1f)] private float opacidad = 0.38f;
+    [SerializeField] private bool usarRafagasSuaves = true;
+    [Tooltip("Segundos de glitch suave antes de una pausa casi limpia.")]
+    [SerializeField] private float duracionRafaga = 1.4f;
+    [Tooltip("Segundos de respiro visual para no cansar la vista.")]
+    [SerializeField] private float duracionPausa = 2.2f;
 
-    [Header("Ritmo del glitch")]
-    [SerializeField] private float intervaloEntreRafagas = 1.6f;
-    [SerializeField] private Vector2 duracionRafagaRango = new Vector2(0.12f, 0.45f);
-    [SerializeField] private float tiempoEntreSaltos = 0.05f;
-    [SerializeField] private bool modoContinuoSuave = false;
+    [Header("Canvas Auto")]
+    [SerializeField] private int sortingOrder = -100;
+    [SerializeField] private bool usarTiempoReal = true;
 
-    [Header("Colores tipo señal/RGB")]
-    [SerializeField]
-    private Color[] paletaColores = new Color[]
+    private Texture2D textura;
+    private Color32[] pixeles;
+    private RawImage rawImage;
+    private GameObject canvasObj;
+    private float timer;
+    private float cicloTimer;
+    private bool enRafaga = true;
+
+    // Paleta más apagada y menos fatigante que el RGB puro
+    private static readonly Color32[] Paleta =
     {
-        new Color(0.15f, 1f, 0.95f, 1f),
-        new Color(1f, 0.18f, 0.45f, 1f),
-        new Color(0.35f, 1f, 0.25f, 1f),
-        new Color(0.25f, 0.55f, 1f, 1f),
-        new Color(1f, 1f, 1f, 1f)
+        new Color32(190, 55, 95, 255),
+        new Color32(65, 185, 130, 255),
+        new Color32(75, 135, 210, 255),
+        new Color32(195, 205, 225, 255)
     };
 
-    private Canvas canvasGlitch;
-    private RectTransform contenedor;
-    private readonly List<RectTransform> barras = new List<RectTransform>();
-    private readonly List<Image> imagenes = new List<Image>();
-    private Coroutine rutinaGlitch;
-
-    private void OnEnable()
+    private void Awake()
     {
-        CrearCanvasSiNoExiste();
-        ConfigurarModoCanvas();
-        SetBarrasActivas(modoContinuoSuave);
-        rutinaGlitch = StartCoroutine(LoopGlitch());
+        ancho = Mathf.Max(64, ancho);
+        alto = Mathf.Max(32, alto);
+
+        textura = new Texture2D(ancho, alto, TextureFormat.RGBA32, false)
+        {
+            filterMode = FilterMode.Point,
+            wrapMode = TextureWrapMode.Repeat
+        };
+        pixeles = new Color32[ancho * alto];
+
+        canvasObj = new GameObject("_GlitchOverlayAuto");
+        canvasObj.transform.SetParent(transform, false);
+
+        Canvas canvas = canvasObj.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = sortingOrder;
+
+        rawImage = canvasObj.AddComponent<RawImage>();
+        rawImage.texture = textura;
+        rawImage.raycastTarget = false;
+
+        RectTransform rt = rawImage.rectTransform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+
+        Regenerar(1f);
     }
 
-    private void OnDisable()
+    private void Update()
     {
-        if (rutinaGlitch != null)
+        float dt = usarTiempoReal ? Time.unscaledDeltaTime : Time.deltaTime;
+
+        float multiplicadorSuave = 1f;
+        if (usarRafagasSuaves)
         {
-            StopCoroutine(rutinaGlitch);
-            rutinaGlitch = null;
+            cicloTimer += dt;
+            if (enRafaga && cicloTimer >= duracionRafaga)
+            {
+                enRafaga = false;
+                cicloTimer = 0f;
+            }
+            else if (!enRafaga && cicloTimer >= duracionPausa)
+            {
+                enRafaga = true;
+                cicloTimer = 0f;
+            }
+
+            multiplicadorSuave = enRafaga ? 1f : 0.22f;
         }
-        SetBarrasActivas(false);
+
+        timer += dt;
+        float intervaloEfectivo = enRafaga ? intervaloActualizacion : intervaloActualizacion * 2.2f;
+        if (timer >= intervaloEfectivo)
+        {
+            timer = 0f;
+            Regenerar(multiplicadorSuave);
+        }
+    }
+
+    private void Regenerar(float factorSuavidad)
+    {
+        byte alpha = (byte)(Mathf.Clamp01(opacidad * factorSuavidad) * 255f);
+        Color32 negro = new Color32(4, 5, 8, (byte)(alpha * 0.35f));
+
+        for (int i = 0; i < pixeles.Length; i++)
+        {
+            pixeles[i] = negro;
+        }
+
+        int barras = Mathf.Max(1, Mathf.RoundToInt(alto * densidadLineas * factorSuavidad));
+        for (int b = 0; b < barras; b++)
+        {
+            int y = Random.Range(0, alto);
+            int grosor = Random.Range(1, 2);
+            int xInicio = Random.Range(0, ancho);
+            int largo = Random.Range(ancho / 14, ancho / 3);
+            Color32 colorBarra = Paleta[Random.Range(0, Paleta.Length)];
+            colorBarra.a = alpha;
+
+            for (int dy = 0; dy < grosor; dy++)
+            {
+                int fila = y + dy;
+                if (fila >= alto) break;
+
+                for (int dx = 0; dx < largo; dx++)
+                {
+                    int col = (xInicio + dx) % ancho;
+                    int idx = fila * ancho + col;
+
+                    if (Random.value < 0.25f)
+                    {
+                        pixeles[idx] = negro;
+                    }
+                    else
+                    {
+                        Color32 c = Paleta[(b + dx / 8) % Paleta.Length];
+                        c.a = alpha;
+                        pixeles[idx] = Random.value < 0.75f ? colorBarra : c;
+                    }
+                }
+            }
+        }
+
+        int chispas = Mathf.RoundToInt(((ancho * alto) / 1400f) * factorSuavidad);
+        for (int s = 0; s < chispas; s++)
+        {
+            Color32 chispa = new Color32(215, 225, 240, alpha);
+            pixeles[Random.Range(0, pixeles.Length)] = chispa;
+        }
+
+        textura.SetPixels32(pixeles);
+        textura.Apply(false);
     }
 
     private void OnDestroy()
     {
-        if (canvasGlitch != null)
-        {
-            Destroy(canvasGlitch.gameObject);
-        }
-    }
-
-    private void CrearCanvasSiNoExiste()
-    {
-        if (canvasGlitch != null) return;
-
-        GameObject canvasGO = new GameObject("FondoGlitch_OverlayCanvas");
-        canvasGO.transform.SetParent(transform, false);
-
-        canvasGlitch = canvasGO.AddComponent<Canvas>();
-        canvasGlitch.overrideSorting = true;
-        canvasGlitch.sortingOrder = canvasSortOrder;
-
-        CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-
-        GameObject contGO = new GameObject("Barras");
-        contGO.transform.SetParent(canvasGO.transform, false);
-        contenedor = contGO.AddComponent<RectTransform>();
-        contenedor.anchorMin = Vector2.zero;
-        contenedor.anchorMax = Vector2.one;
-        contenedor.offsetMin = Vector2.zero;
-        contenedor.offsetMax = Vector2.zero;
-
-        for (int i = 0; i < cantidadBarras; i++)
-        {
-            GameObject go = new GameObject($"Barra_{i}");
-            go.transform.SetParent(contenedor, false);
-
-            Image img = go.AddComponent<Image>();
-            img.raycastTarget = false;
-
-            barras.Add(go.GetComponent<RectTransform>());
-            imagenes.Add(img);
-        }
-    }
-
-    private void ConfigurarModoCanvas()
-    {
-        if (canvasGlitch == null) return;
-
-        canvasGlitch.sortingOrder = canvasSortOrder;
-
-        if (camaraUI != null)
-        {
-            canvasGlitch.renderMode = RenderMode.ScreenSpaceCamera;
-            canvasGlitch.worldCamera = camaraUI;
-            canvasGlitch.planeDistance = Mathf.Max(0.5f, distanciaPlanoCamara);
-        }
-        else
-        {
-            canvasGlitch.renderMode = RenderMode.ScreenSpaceOverlay;
-        }
-    }
-
-    private IEnumerator LoopGlitch()
-    {
-        while (true)
-        {
-            if (!modoContinuoSuave)
-            {
-                yield return new WaitForSecondsRealtime(Mathf.Max(0.05f, intervaloEntreRafagas));
-                SetBarrasActivas(true);
-
-                float duracion = Random.Range(duracionRafagaRango.x, duracionRafagaRango.y);
-                float transcurrido = 0f;
-
-                while (transcurrido < duracion)
-                {
-                    ActualizarBarras();
-                    float paso = Mathf.Max(0.02f, tiempoEntreSaltos);
-                    yield return new WaitForSecondsRealtime(paso);
-                    transcurrido += paso;
-                }
-
-                SetBarrasActivas(false);
-            }
-            else
-            {
-                ActualizarBarras();
-                yield return new WaitForSecondsRealtime(Mathf.Max(0.02f, tiempoEntreSaltos));
-            }
-        }
-    }
-
-    private void ActualizarBarras()
-    {
-        if (contenedor == null) return;
-
-        float w = contenedor.rect.width > 0f ? contenedor.rect.width : 1920f;
-        float h = contenedor.rect.height > 0f ? contenedor.rect.height : 1080f;
-
-        for (int i = 0; i < barras.Count; i++)
-        {
-            Image img = imagenes[i];
-            RectTransform rt = barras[i];
-            if (img == null || rt == null) continue;
-
-            bool visible = Random.value > 0.35f;
-            img.enabled = visible;
-            if (!visible) continue;
-
-            float ancho = Random.Range(anchoBarraRango.x, anchoBarraRango.y);
-            float alto = Random.Range(altoBarraRango.x, altoBarraRango.y);
-
-            float x = Random.Range(-w * 0.5f + ancho * 0.25f, w * 0.5f - ancho * 0.25f);
-            float y = Random.Range(-h * 0.5f, h * 0.5f);
-
-            rt.anchoredPosition = new Vector2(x, y);
-            rt.sizeDelta = new Vector2(ancho, alto);
-
-            Color baseColor = (paletaColores != null && paletaColores.Length > 0)
-                ? paletaColores[Random.Range(0, paletaColores.Length)]
-                : Color.white;
-            baseColor.a = Random.Range(opacidadMaxima * 0.35f, opacidadMaxima);
-
-            img.color = baseColor;
-        }
-    }
-
-    private void SetBarrasActivas(bool estado)
-    {
-        for (int i = 0; i < imagenes.Count; i++)
-        {
-            if (imagenes[i] != null) imagenes[i].enabled = estado;
-        }
+        if (canvasObj != null) Destroy(canvasObj);
+        if (textura != null) Destroy(textura);
     }
 }
