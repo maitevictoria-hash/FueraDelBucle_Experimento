@@ -45,23 +45,44 @@ EditorBuildSettings:
     path: Assets/Scenes/Nivel4.unity
     guid: 518c83f8a840fa74b97bf36ab6dd4354
   - enabled: 1
+    path: Assets/Scenes/Glitch 4.unity
+    guid: 98426e0068f269d4aa6fb054e4504514
+  - enabled: 1
     path: Assets/Scenes/Nivel5.unity
     guid: b46bd8e0e08d53546b18ce650e632cb9
+  - enabled: 1
+    path: Assets/Scenes/Glitch 5.unity
+    guid: 6d958dff24acd834f91b40f8ea891406
   - enabled: 1
     path: Assets/Scenes/Nivel6.unity
     guid: 3345391658488a342800cb93304675e2
   - enabled: 1
+    path: Assets/Scenes/Glitch 6.unity
+    guid: 8eeaefe92bd567f4bbc469e63dcba069
+  - enabled: 1
     path: Assets/Scenes/Nivel7.unity
     guid: 13ec0f742b44af5489b3f2bf3d754db0
+  - enabled: 1
+    path: Assets/Scenes/Glitch 7.unity
+    guid: 544bb0429264f654b9889ec6fdabf8b3
   - enabled: 1
     path: Assets/Scenes/Nivel8.unity
     guid: 61408a4e7c312e3419e5019a951dc233
   - enabled: 1
+    path: Assets/Scenes/Glitch 8.unity
+    guid: e68985f2279a7754fa9f13544dbcf7b8
+  - enabled: 1
     path: Assets/Scenes/Nivel9.unity
     guid: e986a60f4ab79f944beb5f72b2e76977
   - enabled: 1
+    path: Assets/Scenes/Glitch 9.unity
+    guid: bcc95069752c4874b9081837fb6b0d00
+  - enabled: 1
     path: Assets/Scenes/Nivel10.unity
     guid: 25e3cb00671abe9408581c8f693cc14a
+  - enabled: 1
+    path: Assets/Scenes/Glitch 10.unity
+    guid: 00253f88bf9a4b04d8475527d0f95d36
   - enabled: 1
     path: Assets/Scenes/Nivel11.unity
     guid: 48d5cdd37c5882f498185955e38f9325

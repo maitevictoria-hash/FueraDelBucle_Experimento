@@ -21,9 +21,17 @@ public class ControladorEspera : MonoBehaviour
     [SerializeField] private string mensajeBloqueado = "Se desbloquea al pasar el nivel 10";
     [SerializeField] private Button botonVolver;
 
+    private static bool glitchModeStartRegistradoEnSesion = false;
+
     private void Start()
     {
         Time.timeScale = 1f;
+
+        if (!glitchModeStartRegistradoEnSesion)
+        {
+            glitchModeStartRegistradoEnSesion = true;
+            Eventos.LogGlitchModeStart();
+        }
 
         if (botonVolver != null)
         {
@@ -48,6 +56,7 @@ public class ControladorEspera : MonoBehaviour
     {
         PlayerPrefs.SetInt(claveModoGlitchActivo, 1);
         PlayerPrefs.Save();
+        Eventos.SetModoGlitch(true);
         Time.timeScale = 1f;
 
         if (!string.IsNullOrEmpty(escenaMapaGlitch))

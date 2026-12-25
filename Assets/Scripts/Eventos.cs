@@ -10,9 +10,10 @@ public class Eventos : MonoBehaviour
 {
     public static Eventos Singleton;
 
-    // Cola para guardar eventos que ocurran mientras IniciarAnalytics termina de conectar
     private static readonly Queue<AnalyticsEvent> colaEventos = new Queue<AnalyticsEvent>();
     private static bool recoleccionIniciada = false;
+
+    public static bool ModoGlitchActivo { get; private set; }
 
     private void Awake()
     {
@@ -27,7 +28,11 @@ public class Eventos : MonoBehaviour
         }
     }
 
-    // Llama a este método desde IniciarAnalytics.cs cuando termine de inicializar y otorgar consentimiento
+    public static void SetModoGlitch(bool activo)
+    {
+        ModoGlitchActivo = activo;
+    }
+
     public static void NotificarServiciosListos()
     {
         recoleccionIniciada = true;
@@ -45,12 +50,11 @@ public class Eventos : MonoBehaviour
         }
     }
 
-    #region Clases de Eventos Personalizados
+    #region Clases de Eventos Personalizados (Original)
 
     public class LevelStartEvent : AnalyticsEvent
     {
         public LevelStartEvent() : base("LevelStart") { }
-
         public int level { set { SetParameter("level", value); } }
         public bool music { set { SetParameter("music", value); } }
         public bool sound { set { SetParameter("sound", value); } }
@@ -59,7 +63,6 @@ public class Eventos : MonoBehaviour
     public class LevelCompleteEvent : AnalyticsEvent
     {
         public LevelCompleteEvent() : base("LevelComplete") { }
-
         public int level { set { SetParameter("level", value); } }
         public int time { set { SetParameter("time", value); } }
         public int phaseAvoid { set { SetParameter("phaseAvoid", value); } }
@@ -73,7 +76,6 @@ public class Eventos : MonoBehaviour
     public class GameOverEvent : AnalyticsEvent
     {
         public GameOverEvent() : base("GameOver") { }
-
         public int level { set { SetParameter("level", value); } }
         public int time { set { SetParameter("time", value); } }
         public int phaseAvoid { set { SetParameter("phaseAvoid", value); } }
@@ -89,10 +91,57 @@ public class Eventos : MonoBehaviour
     public class RateEvent : AnalyticsEvent
     {
         public RateEvent() : base("Rate") { }
-
         public int lore { set { SetParameter("lore", value); } }
         public int art { set { SetParameter("art", value); } }
         public int fun { set { SetParameter("fun", value); } }
+    }
+
+    #endregion
+
+    #region Clases de Eventos Personalizados (Glitch)
+
+    public class GlitchModeStartEvent : AnalyticsEvent
+    {
+        public GlitchModeStartEvent() : base("GlitchModeStart") { }
+        public int level { set { SetParameter("level", value); } }
+        public bool music { set { SetParameter("music", value); } }
+        public bool sound { set { SetParameter("sound", value); } }
+    }
+
+    public class GlitchLevelStartEvent : AnalyticsEvent
+    {
+        public GlitchLevelStartEvent() : base("GlitchLevelStart") { }
+        public int level { set { SetParameter("level", value); } }
+        public bool music { set { SetParameter("music", value); } }
+        public bool sound { set { SetParameter("sound", value); } }
+    }
+
+    public class GlitchLevelCompleteEvent : AnalyticsEvent
+    {
+        public GlitchLevelCompleteEvent() : base("GlitchLevelComplete") { }
+        public int level { set { SetParameter("level", value); } }
+        public int time { set { SetParameter("time", value); } }
+        public int phaseAvoid { set { SetParameter("phaseAvoid", value); } }
+        public int dash { set { SetParameter("dash", value); } }
+        public float pushRpt { set { SetParameter("pushRpt", value); } }
+        public float killRpt { set { SetParameter("killRpt", value); } }
+        public bool music { set { SetParameter("music", value); } }
+        public bool sound { set { SetParameter("sound", value); } }
+    }
+
+    public class GlitchGameOverEvent : AnalyticsEvent
+    {
+        public GlitchGameOverEvent() : base("GlitchGameOver") { }
+        public int level { set { SetParameter("level", value); } }
+        public int time { set { SetParameter("time", value); } }
+        public int phaseAvoid { set { SetParameter("phaseAvoid", value); } }
+        public int cordX { set { SetParameter("cordX", value); } }
+        public int cordY { set { SetParameter("cordY", value); } }
+        public string killer { set { SetParameter("killer", value); } }
+        public float pushRpt { set { SetParameter("pushRpt", value); } }
+        public float killRpt { set { SetParameter("killRpt", value); } }
+        public bool music { set { SetParameter("music", value); } }
+        public bool sound { set { SetParameter("sound", value); } }
     }
 
     #endregion
@@ -105,7 +154,6 @@ public class Eventos : MonoBehaviour
     public const string KillerRepeater2 = "rpt2";
     public const string KillerSentinel1 = "sen1";
     public const string KillerSentinel2 = "sen2";
-
     public const int SinNivel = 0;
 
     #endregion
@@ -117,106 +165,89 @@ public class Eventos : MonoBehaviour
     private static int repeatersPisados;
     private static int dashesDelNivel;
     private static int evitadosConPhase;
-
     private static string ultimoKiller = "enemigo";
 
     #endregion
 
     #region Métodos de Utilidad
 
-    public static int NivelActual()
+    public static int NivelActual() => NivelDeEscena(SceneManager.GetActiveScene().name);
+
+    public static int NivelDeEscena(string nombreEscena) => NivelDeEscena(nombreEscena, out _);
+
+    public static int NivelDeEscena(string nombreEscena, out bool esGlitch)
     {
-        return NivelDeEscena(SceneManager.GetActiveScene().name);
+        esGlitch = false;
+        if (string.IsNullOrEmpty(nombreEscena)) return SinNivel;
+
+        string limpio = nombreEscena.Trim();
+
+        if (limpio.StartsWith("Glitch", StringComparison.OrdinalIgnoreCase))
+        {
+            esGlitch = true;
+            string resto = limpio.Substring("Glitch".Length).Trim();
+            if (int.TryParse(resto, out int nGlitch) && nGlitch >= 1 && nGlitch <= 10)
+                return nGlitch;
+            return SinNivel;
+        }
+
+        if (limpio.StartsWith("Nivel", StringComparison.OrdinalIgnoreCase))
+        {
+            string resto = limpio.Substring("Nivel".Length).Trim();
+            if (int.TryParse(resto, out int nNormal) && nNormal >= 1 && nNormal <= 10)
+                return nNormal;
+        }
+
+        return SinNivel;
     }
 
-    public static int NivelDeEscena(string nombreEscena)
+    private static bool EsEscenaGlitchActual()
     {
-        const string prefijo = "Nivel";
-
-        if (string.IsNullOrEmpty(nombreEscena) || !nombreEscena.StartsWith(prefijo)) return SinNivel;
-
-        if (!int.TryParse(nombreEscena.Substring(prefijo.Length), out int numero)) return SinNivel;
-        if (numero < 1 || numero > 10) return SinNivel;
-
-        return numero;
+        string nombre = SceneManager.GetActiveScene().name;
+        return !string.IsNullOrEmpty(nombre) &&
+               nombre.Trim().StartsWith("Glitch", StringComparison.OrdinalIgnoreCase);
     }
 
-    public static bool MusicaSonando()
-    {
-        return Volumen.Musica > 0f;
-    }
-
-    public static bool EfectosSonando()
-    {
-        return Volumen.Efectos > 0f;
-    }
-
-    private static string Booleano(bool valor)
-    {
-        return valor ? "true" : "false";
-    }
-
-    public static int TiempoDelNivel()
-    {
-        return Mathf.RoundToInt(Time.timeSinceLevelLoad);
-    }
-
-    public static int ColumnaDeMuerte(float x)
-    {
-        return Mathf.Clamp(Mathf.RoundToInt(x / 30f), 0, 30);
-    }
-
-    public static int FilaDeMuerte(float y)
-    {
-        return Mathf.Clamp(Mathf.RoundToInt(y / 10f), 0, 10);
-    }
+    public static bool MusicaSonando() => Volumen.Musica > 0f;
+    public static bool EfectosSonando() => Volumen.Efectos > 0f;
+    private static string Booleano(bool valor) => valor ? "true" : "false";
+    public static int TiempoDelNivel() => Mathf.RoundToInt(Time.timeSinceLevelLoad);
+    public static int ColumnaDeMuerte(float x) => Mathf.Clamp(Mathf.RoundToInt(x / 30f), 0, 30);
+    public static int FilaDeMuerte(float y) => Mathf.Clamp(Mathf.RoundToInt(y / 10f), 0, 10);
 
     #endregion
 
-    #region Control de Métricas / Métodos Públicos
+    #region Control de Métricas
 
     public static string killerEnemigo() => ultimoKiller;
-
     public static void SetKiller(string killer) => ultimoKiller = killer;
-
     public static void ContarRepeater() => repeatersDelNivel++;
 
     public static void ContarRepeaterEmpujado()
     {
         repeatersEmpujados++;
-        Debug.Log($"[Analytics] (aviso) Repeater al vacio | {repeatersEmpujados} de {repeatersDelNivel} | pushRpt={PorcentajeEmpujados()}");
+        Debug.Log($"[Analytics] Repeater al vacio | {repeatersEmpujados}/{repeatersDelNivel}");
     }
 
-    public static float PorcentajeEmpujados()
-    {
-        if (repeatersDelNivel <= 0) return 0f;
-
-        return Mathf.Clamp01((float)repeatersEmpujados / repeatersDelNivel);
-    }
+    public static float PorcentajeEmpujados() => repeatersDelNivel <= 0 ? 0f : Mathf.Clamp01((float)repeatersEmpujados / repeatersDelNivel);
 
     public static void ContarRepeaterPisado()
     {
         repeatersPisados++;
-        Debug.Log($"[Analytics] (aviso) Repeater pisado | {repeatersPisados} de {repeatersDelNivel} | killRpt={PorcentajePisados()}");
+        Debug.Log($"[Analytics] Repeater pisado | {repeatersPisados}/{repeatersDelNivel}");
     }
 
-    public static float PorcentajePisados()
-    {
-        if (repeatersDelNivel <= 0) return 0f;
-
-        return Mathf.Clamp01((float)repeatersPisados / repeatersDelNivel);
-    }
+    public static float PorcentajePisados() => repeatersDelNivel <= 0 ? 0f : Mathf.Clamp01((float)repeatersPisados / repeatersDelNivel);
 
     public static void ContarDash() => dashesDelNivel++;
 
     public static void ContarPhaseEvito()
     {
         evitadosConPhase++;
-        Debug.Log($"[Analytics] (aviso) Phase evito dano | phaseAvoid={evitadosConPhase}");
+        Debug.Log($"[Analytics] Phase evito dano | phaseAvoid={evitadosConPhase}");
     }
 
     public static int DashesDelNivel() => dashesDelNivel;
-
     public static int PhaseAvoid() => evitadosConPhase;
 
     private static void ReiniciarContadores()
@@ -234,11 +265,9 @@ public class Eventos : MonoBehaviour
 
     private static void Enviar(AnalyticsEvent evento)
     {
-        // Si IniciarAnalytics aún no ha terminado, encolamos el evento
         if (UnityServices.State != ServicesInitializationState.Initialized || !recoleccionIniciada)
         {
             colaEventos.Enqueue(evento);
-            Debug.Log("[Analytics] Evento encolado mientras Unity Services termina de inicializar.");
             return;
         }
 
@@ -252,115 +281,151 @@ public class Eventos : MonoBehaviour
         }
     }
 
-    public static void LogLevelStart(int level)
+    public static void LogGlitchModeStart(int level = 0)
     {
-        if (level == SinNivel) return;
-
-        ReiniciarContadores();
-
-        LevelStartEvent levelStart = new LevelStartEvent
+        GlitchModeStartEvent ev = new GlitchModeStartEvent
         {
             level = level,
             music = MusicaSonando(),
             sound = EfectosSonando()
         };
+        Debug.Log($"[Analytics] GlitchModeStart | level={level}");
+        Enviar(ev);
+    }
 
-        Debug.Log($"[Analytics] LevelStart | level={level} | music={Booleano(MusicaSonando())} | sound={Booleano(EfectosSonando())}");
+    public static void LogLevelStart(int level)
+    {
+        if (level == SinNivel) return;
+        ReiniciarContadores();
 
-        Enviar(levelStart);
+        bool usarGlitch = ModoGlitchActivo || EsEscenaGlitchActual();
+        SetModoGlitch(usarGlitch);
+
+        if (usarGlitch)
+        {
+            Enviar(new GlitchLevelStartEvent { level = level, music = MusicaSonando(), sound = EfectosSonando() });
+            Debug.Log($"[Analytics] GlitchLevelStart | level={level} | escena={SceneManager.GetActiveScene().name}");
+        }
+        else
+        {
+            Enviar(new LevelStartEvent { level = level, music = MusicaSonando(), sound = EfectosSonando() });
+            Debug.Log($"[Analytics] LevelStart | level={level} | escena={SceneManager.GetActiveScene().name}");
+        }
     }
 
     public static void LogLevelComplete(int level)
     {
         if (level == SinNivel) return;
 
-        LevelCompleteEvent levelComplete = new LevelCompleteEvent
+        bool usarGlitch = ModoGlitchActivo || EsEscenaGlitchActual();
+        SetModoGlitch(usarGlitch);
+
+        if (usarGlitch)
         {
-            level = level,
-            time = TiempoDelNivel(),
-            phaseAvoid = PhaseAvoid(),
-            dash = DashesDelNivel(),
-            pushRpt = PorcentajeEmpujados(),
-            killRpt = PorcentajePisados(),
-            music = MusicaSonando(),
-            sound = EfectosSonando()
-        };
-
-        Debug.Log($"[Analytics] LevelComplete | level={level} | music={Booleano(MusicaSonando())} | sound={Booleano(EfectosSonando())} | time={TiempoDelNivel()} | phaseAvoid={PhaseAvoid()} | dash={DashesDelNivel()} | pushRpt={PorcentajeEmpujados()} | killRpt={PorcentajePisados()}");
-
-        Enviar(levelComplete);
+            Enviar(new GlitchLevelCompleteEvent
+            {
+                level = level,
+                time = TiempoDelNivel(),
+                phaseAvoid = PhaseAvoid(),
+                dash = DashesDelNivel(),
+                pushRpt = PorcentajeEmpujados(),
+                killRpt = PorcentajePisados(),
+                music = MusicaSonando(),
+                sound = EfectosSonando()
+            });
+            Debug.Log($"[Analytics] GlitchLevelComplete | level={level} | escena={SceneManager.GetActiveScene().name}");
+        }
+        else
+        {
+            Enviar(new LevelCompleteEvent
+            {
+                level = level,
+                time = TiempoDelNivel(),
+                phaseAvoid = PhaseAvoid(),
+                dash = DashesDelNivel(),
+                pushRpt = PorcentajeEmpujados(),
+                killRpt = PorcentajePisados(),
+                music = MusicaSonando(),
+                sound = EfectosSonando()
+            });
+            Debug.Log($"[Analytics] LevelComplete | level={level} | escena={SceneManager.GetActiveScene().name}");
+        }
     }
 
     public static void LogGameOver(int level, float xJugador, string killer = "enemigo")
     {
-        if (level == SinNivel) return;
-
-        SetKiller(killer);
-
-        Debug.Log($"[Analytics] GameOver | level={level} | music={Booleano(MusicaSonando())} | time={TiempoDelNivel()} | killer={ultimoKiller} | phaseAvoid={PhaseAvoid()} | cordX={ColumnaDeMuerte(xJugador)} | pushRpt={PorcentajeEmpujados()} | killRpt={PorcentajePisados()}");
+        LogGameOver(level, xJugador, 0f, killer);
     }
 
     public static void LogGameOver(int level, float xJugador, float yJugador, string killer)
     {
         if (level == SinNivel) return;
 
-        GameOverEvent gameOver = new GameOverEvent
+        bool usarGlitch = ModoGlitchActivo || EsEscenaGlitchActual();
+        SetModoGlitch(usarGlitch);
+
+        if (usarGlitch)
         {
-            level = level,
-            time = TiempoDelNivel(),
-            phaseAvoid = PhaseAvoid(),
-            cordX = ColumnaDeMuerte(xJugador),
-            cordY = FilaDeMuerte(yJugador),
-            killer = killer,
-            pushRpt = PorcentajeEmpujados(),
-            killRpt = PorcentajePisados(),
-            music = MusicaSonando(),
-            sound = EfectosSonando()
-        };
-
-        Debug.Log($"[Analytics] GameOver | level={level} | music={Booleano(MusicaSonando())} | sound={Booleano(EfectosSonando())} | time={TiempoDelNivel()} | phaseAvoid={PhaseAvoid()} | cordX={ColumnaDeMuerte(xJugador)} | cordY={FilaDeMuerte(yJugador)} | killer={killer} | pushRpt={PorcentajeEmpujados()} | killRpt={PorcentajePisados()}");
-
-        Enviar(gameOver);
+            Enviar(new GlitchGameOverEvent
+            {
+                level = level,
+                time = TiempoDelNivel(),
+                phaseAvoid = PhaseAvoid(),
+                cordX = ColumnaDeMuerte(xJugador),
+                cordY = FilaDeMuerte(yJugador),
+                killer = killer,
+                pushRpt = PorcentajeEmpujados(),
+                killRpt = PorcentajePisados(),
+                music = MusicaSonando(),
+                sound = EfectosSonando()
+            });
+            Debug.Log($"[Analytics] GlitchGameOver | level={level} | killer={killer} | escena={SceneManager.GetActiveScene().name}");
+        }
+        else
+        {
+            Enviar(new GameOverEvent
+            {
+                level = level,
+                time = TiempoDelNivel(),
+                phaseAvoid = PhaseAvoid(),
+                cordX = ColumnaDeMuerte(xJugador),
+                cordY = FilaDeMuerte(yJugador),
+                killer = killer,
+                pushRpt = PorcentajeEmpujados(),
+                killRpt = PorcentajePisados(),
+                music = MusicaSonando(),
+                sound = EfectosSonando()
+            });
+            Debug.Log($"[Analytics] GameOver | level={level} | killer={killer} | escena={SceneManager.GetActiveScene().name}");
+        }
     }
 
-    // Evento "Rate" de la hoja de diseño: se llama al apretar el botón de enviar de la ventana de calificar.
-    // lore = historia, art = arte, fun = jugabilidad (la hoja los define de 1 a 5; 0 = sin calificar).
-    // Se registra siempre que se aprieta enviar, aunque haya categorías en 0 (decisión del equipo).
     public static void LogRate(int lore, int art, int fun)
     {
-        RateEvent rate = new RateEvent
-        {
-            lore = lore,
-            art = art,
-            fun = fun
-        };
-
-        bool completa = lore > 0 && art > 0 && fun > 0;
-
-        Debug.Log($"[Analytics] Rate | lore={lore} | art={art} | fun={fun}" + (completa ? "" : " (hay categorias sin calificar)"));
-
-        Enviar(rate);
+        Enviar(new RateEvent { lore = lore, art = art, fun = fun });
     }
 
     #endregion
 
     #region Suscripción a Escenas
 
-    private void OnEnable()
-    {
-        SceneManager.sceneLoaded += AlCargarEscena;
-    }
-
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= AlCargarEscena;
-    }
+    private void OnEnable() => SceneManager.sceneLoaded += AlCargarEscena;
+    private void OnDisable() => SceneManager.sceneLoaded -= AlCargarEscena;
 
     private static void AlCargarEscena(Scene escena, LoadSceneMode modo)
     {
         if (modo != LoadSceneMode.Single) return;
 
-        LogLevelStart(NivelDeEscena(escena.name));
+        int nivel = NivelDeEscena(escena.name, out bool esGlitch);
+        if (nivel == SinNivel)
+        {
+            SetModoGlitch(false);
+            return;
+        }
+
+        SetModoGlitch(esGlitch);
+        LogLevelStart(nivel);
     }
+
     #endregion
 }
