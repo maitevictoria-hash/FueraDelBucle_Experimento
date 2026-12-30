@@ -137,7 +137,7 @@ PrefabInstance:
       objectReference: {fileID: 25418749}
     - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: tiempoEntreDisparos
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3329,7 +3329,7 @@ PrefabInstance:
       objectReference: {fileID: 51807336}
     - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: tiempoEntreDisparos
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4148,6 +4148,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   numeroNivel: 2
+  forzarModoGlitch: 0
+  prefijoGlitch: Glitch_
 --- !u!4 &733472527
 Transform:
   m_ObjectHideFlags: 0
@@ -6408,7 +6410,7 @@ PrefabInstance:
       objectReference: {fileID: 72346465}
     - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: tiempoEntreDisparos
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8944,7 +8946,7 @@ PrefabInstance:
       objectReference: {fileID: 1884310627}
     - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: tiempoEntreDisparos
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalPosition.x

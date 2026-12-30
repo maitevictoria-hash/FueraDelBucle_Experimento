@@ -10,19 +10,22 @@ public class IniciarAnalytics : MonoBehaviour
     {
         try
         {
+            // [CAMBIO] Consentimiento antes de inicializar para evitar que el primer lote quede bloqueado
+            EstablecerConsentimiento(true);
+
             // 1. Inicializa el SDK de Unity Services
             if (UnityServices.State == ServicesInitializationState.Uninitialized)
             {
                 await UnityServices.InitializeAsync();
             }
 
-            // 2. Establece el consentimiento del usuario
-            EstablecerConsentimiento(true);
-
             Debug.Log("[Analytics] Inicializado y consentimiento otorgado correctamente.");
 
-            // 3. Libera la cola de eventos que se dispararon antes de estar listo
+            // 2. Libera la cola de eventos que se dispararon antes de estar listo
             Eventos.NotificarServiciosListos();
+
+            // [CAMBIO] Fuerza el despacho inmediato del lote inicial
+            //AnalyticsService.Instance.Flush();
         }
         catch (Exception e)
         {

@@ -397,7 +397,7 @@ PrefabInstance:
       objectReference: {fileID: 1043580881}
     - target: {fileID: 837004658452332545, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: tiempoEntreDisparos
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2482955114235496747, guid: a9e19cc5c9575b7439095ef6c7d6e4f1, type: 3}
       propertyPath: m_LocalScale.x
@@ -1908,6 +1908,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   numeroNivel: 1
+  forzarModoGlitch: 0
+  prefijoGlitch: Glitch_
 --- !u!4 &277999369
 Transform:
   m_ObjectHideFlags: 0

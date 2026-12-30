@@ -41,12 +41,24 @@ public class Eventos : MonoBehaviour
         {
             try
             {
-                AnalyticsService.Instance.RecordEvent(colaEventos.Dequeue());
+                AnalyticsEvent eventoEncolado = colaEventos.Dequeue(); // [CAMBIO] Guardamos referencia para loguear qué se vacía
+                AnalyticsService.Instance.RecordEvent(eventoEncolado);
+                Debug.Log($"[Analytics] Evento encolado enviado: {eventoEncolado.GetType().Name}"); // [CAMBIO] Diagnóstico de cola
             }
             catch (Exception e)
             {
                 Debug.LogWarning($"[Analytics] No se pudo enviar un evento encolado: {e.Message}");
             }
+        }
+
+        // [CAMBIO] Forzamos el envío del lote al terminar de vaciar la cola
+        try
+        {
+            AnalyticsService.Instance.Flush();
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"[Analytics] No se pudo hacer Flush al vaciar cola: {e.Message}");
         }
     }
 
@@ -268,12 +280,14 @@ public class Eventos : MonoBehaviour
         if (UnityServices.State != ServicesInitializationState.Initialized || !recoleccionIniciada)
         {
             colaEventos.Enqueue(evento);
+            Debug.Log($"[Analytics] Encolado (servicios no listos): {evento.GetType().Name}"); // [CAMBIO] Diagnóstico de cola
             return;
         }
 
         try
         {
             AnalyticsService.Instance.RecordEvent(evento);
+            Debug.Log($"[Analytics] RecordEvent directo: {evento.GetType().Name}"); // [CAMBIO] Confirma envío directo
         }
         catch (Exception e)
         {
