@@ -40,8 +40,8 @@ public class NivelSelector : MonoBehaviour
 
     void OnEnable()
     {
-        // Si es el mapa Glitch y nunca se inicializó, arranca solo con el Nivel 1
-        if (esModoGlitch && PlayerPrefs.GetInt("Glitch_Inicializado", 0) == 0)
+        // Solo inicializa si todavía no existe la clave de desbloqueo de Glitch
+        if (esModoGlitch && !PlayerPrefs.HasKey(ClaveDesbloqueado))
         {
             InicializarGlitchSoloNivel1(prefijoGlitch, totalNiveles);
         }
