@@ -4796,7 +4796,7 @@ PrefabInstance:
     - target: {fileID: 2627796686816019753, guid: 4d6140eb25ef5fc4a91f3400dea1c97e, type: 3}
       propertyPath: dialogodata
       value: 
-      objectReference: {fileID: 11400000, guid: 7f51a8e98aee5b443a7e55802fae2ac0, type: 2}
+      objectReference: {fileID: 11400000, guid: 4e115f78f41a4de429579c64561fcdf7, type: 2}
     - target: {fileID: 2627796686816019753, guid: 4d6140eb25ef5fc4a91f3400dea1c97e, type: 3}
       propertyPath: PanelDialogo
       value: 
@@ -7617,7 +7617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d99d75bf03b1b9b49b1928d018708530, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  dialogodata: {fileID: 11400000, guid: 4304c2e07f3134447be4786837b2e598, type: 2}
+  dialogodata: {fileID: 11400000, guid: 4e115f78f41a4de429579c64561fcdf7, type: 2}
   PanelDialogo: {fileID: 149087366}
   popupObjetivo: {fileID: 0}
   dialogoTexto: {fileID: 948514851}

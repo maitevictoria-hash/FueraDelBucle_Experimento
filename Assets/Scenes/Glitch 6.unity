@@ -9293,7 +9293,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: controladorSuelo
@@ -12255,6 +12255,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   numeroNivel: 6
+  forzarModoGlitch: 0
+  prefijoGlitch: Glitch_
 --- !u!4 &1027225212
 Transform:
   m_ObjectHideFlags: 0
@@ -13542,7 +13544,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: controladorSuelo
@@ -20766,7 +20768,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: -4939303189086503631, guid: da2d1e46c83e23642b2c45a3f00506a2, type: 3}
       propertyPath: controladorSuelo

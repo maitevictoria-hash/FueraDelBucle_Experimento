@@ -8188,6 +8188,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   numeroNivel: 7
+  forzarModoGlitch: 0
+  prefijoGlitch: Glitch_
 --- !u!4 &1052588596
 Transform:
   m_ObjectHideFlags: 0
@@ -8213,7 +8215,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: seguirJugador
@@ -8516,7 +8518,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: seguirJugador
@@ -8913,7 +8915,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: seguirJugador
@@ -9839,7 +9841,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: seguirJugador
@@ -11524,7 +11526,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: seguirJugador
@@ -15664,7 +15666,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: seguirJugador
@@ -15864,7 +15866,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: seguirJugador
@@ -16201,7 +16203,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: velocidad
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1290112510421393491, guid: 7d49531c7667947058c19e274087f85a, type: 3}
       propertyPath: seguirJugador
